@@ -40,11 +40,14 @@
   .t-btn { background: rgba(255,255,255,0.15); border: 1px solid #2ec4b6; color: inherit; padding: 6px 12px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 13px; }
 
   /* Hero, Form ve Kartlar */
-  .hero { text-align: center; margin-top: 16px; max-width: 850px; }
+  .hero { text-align: center; margin-top: 16px; max-width: 920px; }
   .hero h1 { font-size: 30px; margin-bottom: 6px; }
   .hero p { font-size: 14px; color: #cbd5e1; margin-bottom: 14px; }
   .form { background: rgba(255,255,255,0.08); border: 1px solid rgba(46,196,182,0.4); padding: 12px; border-radius: 12px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-  .form select, .form input { padding: 10px; border-radius: 8px; border: none; min-width: 175px; }
+  .form select, .form input { padding: 10px; border-radius: 8px; border: none; min-width: 165px; }
+  .tel-grup { display: flex; gap: 6px; }
+  .tel-grup select { min-width: 118px; max-width: 135px; }
+  .tel-grup input { min-width: 165px; }
   .form button { padding: 10px 22px; border-radius: 8px; border: none; background: #2ec4b6; color: #071318; font-weight: bold; cursor: pointer; }
   .kartlar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; width: 100%; max-width: 1100px; margin-top: 16px; }
   @media (max-width: 768px) { .kartlar { grid-template-columns: repeat(2, 1fr); } .menu { display: none; } }
@@ -166,7 +169,35 @@
           <option value="Pati Sigortası">🐾 Evcil Hayvan</option>
         </select>
         <input type="text" id="bilgi" placeholder="Plaka / T.C. / Adres" required>
-        <input type="tel" id="tel" placeholder="0505 111 11 11" maxlength="14" oninput="telFormat(this)" required>
+        <div class="tel-grup">
+          <select id="ulkeKodu" aria-label="Ülke Kodu" onchange="ulkeDegisti()">
+            <option value="+90" selected>🇹🇷 +90</option>
+            <option value="+1">🇺🇸/🇨🇦 +1</option>
+            <option value="+44">🇬🇧 +44</option>
+            <option value="+49">🇩🇪 +49</option>
+            <option value="+33">🇫🇷 +33</option>
+            <option value="+31">🇳🇱 +31</option>
+            <option value="+32">🇧🇪 +32</option>
+            <option value="+41">🇨🇭 +41</option>
+            <option value="+43">🇦🇹 +43</option>
+            <option value="+39">🇮🇹 +39</option>
+            <option value="+34">🇪🇸 +34</option>
+            <option value="+46">🇸🇪 +46</option>
+            <option value="+47">🇳🇴 +47</option>
+            <option value="+45">🇩🇰 +45</option>
+            <option value="+7">🇷🇺/🇰🇿 +7</option>
+            <option value="+994">🇦🇿 +994</option>
+            <option value="+971">🇦🇪 +971</option>
+            <option value="+966">🇸🇦 +966</option>
+            <option value="+974">🇶🇦 +974</option>
+            <option value="+81">🇯🇵 +81</option>
+            <option value="+82">🇰🇷 +82</option>
+            <option value="+86">🇨🇳 +86</option>
+            <option value="+61">🇦🇺 +61</option>
+            <option value="">🌍 Diğer (+)</option>
+          </select>
+          <input type="tel" id="tel" placeholder="5XX XXX XX XX (veya +ülke kodu)" maxlength="22" oninput="telFormat(this)" required>
+        </div>
         <button type="submit">Teklif Al</button>
       </form>
     </div>
@@ -502,7 +533,7 @@
       <div class="adim-kart">
         <span class="adim-no">ADIM 1</span>
         <h3>Bilgilerinizi Girin</h3>
-        <p>Sigorta türünü seçip plaka, T.C. veya adres bilginizi ve telefon numaranızı yazın.</p>
+        <p>Sigorta türünü seçip plaka, T.C. veya adres bilginizi ve uluslararası telefon numaranızı yazın.</p>
       </div>
       <div class="adim-kart">
         <span class="adim-no">ADIM 2</span>
@@ -644,14 +675,22 @@
       document.getElementById('bilgi').focus();
     }
 
+    function ulkeDegisti() {
+      const kod = document.getElementById('ulkeKodu').value;
+      const telEl = document.getElementById('tel');
+      telEl.placeholder = kod === '' ? '+ÜlkeKodu Numara (Örn: +30 69...)' : 'Telefon numarası';
+      telEl.focus();
+    }
+
     function telFormat(el) {
-      let s = el.value.replace(/\D/g, '');
-      if (s.length > 0 && s[0] === '5') s = '0' + s;
-      s = s.slice(0, 11);
-      if (s.length > 4 && s.length <= 7) s = s.slice(0, 4) + ' ' + s.slice(4);
-      else if (s.length > 7 && s.length <= 9) s = s.slice(0, 4) + ' ' + s.slice(4, 7) + ' ' + s.slice(7);
-      else if (s.length > 9) s = s.slice(0, 4) + ' ' + s.slice(4, 7) + ' ' + s.slice(7, 9) + ' ' + s.slice(9);
-      el.value = s;
+      let val = el.value;
+      const basindaArti = val.trim().startsWith('+');
+      let rakamlar = val.replace(/\D/g, '').slice(0, 15);
+      if (basindaArti) {
+        el.value = '+' + rakamlar;
+      } else {
+        el.value = rakamlar;
+      }
     }
 
     function sssAc(btn) {
@@ -669,18 +708,33 @@
       e.preventDefault();
       const t = document.getElementById('tur').value;
       const b = document.getElementById('bilgi').value.trim().toUpperCase();
-      const telRaw = document.getElementById('tel').value.replace(/\D/g, '');
+      const seciliKod = document.getElementById('ulkeKodu').value;
+      const girilen = document.getElementById('tel').value.trim();
 
-      if (!/^05[0-9]{9}$/.test(telRaw)) {
-        alert("Lütfen 05XX XXX XX XX formatında 11 haneli numara giriniz.");
+      let tamUluslararasiNo = '';
+      if (girilen.startsWith('+')) {
+        tamUluslararasiNo = '+' + girilen.replace(/\D/g, '');
+      } else {
+        let rakam = girilen.replace(/\D/g, '');
+        if (!seciliKod) {
+          alert("Lütfen 'Diğer' seçiliyken numaranın başına + ülke kodunu yazınız (Örn: +306912345678).");
+          return;
+        }
+        rakam = rakam.replace(/^0+/, '');
+        tamUluslararasiNo = seciliKod + rakam;
+      }
+
+      const sadeceRakam = tamUluslararasiNo.replace(/\D/g, '');
+      if (sadeceRakam.length < 7 || sadeceRakam.length > 15) {
+        alert("Lütfen ülke kodu dahil 7 ile 15 hane arasında geçerli bir telefon numarası giriniz.");
         return;
       }
 
-      const msg = "Merhaba Ela Sigorta, " + t + " için teklif almak istiyorum. Bilgi: " + b + " - Tel: " + telRaw;
+      const msg = "Merhaba Ela Sigorta, " + t + " için teklif almak istiyorum. Bilgi: " + b + " - Tel: " + tamUluslararasiNo;
       const adres = "https://api.whatsapp.com/send?phone=905051111111&text=" + encodeURIComponent(msg);
 
       document.getElementById('mBaslik').innerText = t + " (" + b + ")";
-      document.getElementById('mDetay').innerText = telRaw + " numarası için teklif talebiniz hazırlandı. Bildirimi gördükten sonra WhatsApp'a Git butonuna basabilirsiniz.";
+      document.getElementById('mDetay').innerText = tamUluslararasiNo + " numarası için teklif talebiniz hazırlandı. Bildirimi gördükten sonra WhatsApp'a Git butonuna basabilirsiniz.";
       document.getElementById('mWpLink').href = adres;
       document.getElementById('modal').style.display = 'flex';
     }
