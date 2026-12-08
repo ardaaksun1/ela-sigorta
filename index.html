@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ela Sigorta - Hayatınızın Her Anında Güvendesiniz</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; transition: background 0.3s, color 0.3s, border-color 0.3s; }
+  html { scroll-behavior: smooth; }
+  body { min-height: 100vh; overflow-x: hidden; background: linear-gradient(to bottom, #061017, #0d2530, #163b4a); color: #fff; position: relative; }
+  
+  /* AÇIK MOD RENKLERİ */
+  body.acik { background: linear-gradient(to bottom, #38bdf8, #bae6fd, #f0f9ff); color: #0f172a; }
+  body.acik .nav, body.acik .bolum, body.acik .footer { border-color: rgba(0,0,0,0.1); }
+  body.acik .menu a, body.acik .sss-soru { color: #1e293b; }
+  body.acik .hero p, body.acik .kart p, body.acik .sss-cevap, body.acik .footer p { color: #475569; }
+  body.acik .form, body.acik .kutu-bg { background: rgba(255,255,255,0.85); border-color: #0284c7; color: #0f172a; }
+  body.acik .form select, body.acik .form input { background: #fff; border: 1px solid #cbd5e1; color: #000; }
+  body.acik .yildizlar { opacity: 0; }
+  body.acik .ay { background: #f59e0b; box-shadow: 0 0 40px #f59e0b; }
+  body.acik .ev-cam { fill: #7dd3fc !important; }
+  body.acik .modal-ic { background: #fff; color: #0f172a; }
+
+  /* Gökyüzü ve Üst Menü */
+  .yildizlar { position: absolute; top: 0; left: 0; width: 100%; height: 650px; pointer-events: none; z-index: 0; }
+  .yildiz { position: absolute; background: #fff; border-radius: 50%; }
+  .ay { position: absolute; top: 75px; right: 70px; width: 50px; height: 50px; background: #facc15; border-radius: 50%; box-shadow: 0 0 30px #facc15; z-index: 1; }
+  .ust { position: relative; z-index: 20; width: 100%; padding: 15px 30px; display: flex; flex-direction: column; align-items: center; }
+  .nav { width: 100%; max-width: 1150px; display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.15); }
+  .logo { font-size: 24px; font-weight: 800; }
+  .logo span { color: #2ec4b6; }
+  body.acik .logo span { color: #0284c7; }
+  .sag { display: flex; align-items: center; gap: 14px; }
+  .menu { display: flex; gap: 16px; list-style: none; }
+  .menu a { color: #e0e0e0; text-decoration: none; font-size: 14px; font-weight: 500; }
+  .acil-btn { background: #ef4444; color: #fff; border: none; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: bold; cursor: pointer; animation: nabiz 1.5s infinite; }
+  .t-btn { background: rgba(255,255,255,0.15); border: 1px solid #2ec4b6; color: inherit; padding: 6px 12px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 13px; }
+
+  /* Hero, Form ve Kartlar */
+  .hero { text-align: center; margin-top: 18px; max-width: 850px; }
+  .hero h1 { font-size: 30px; margin-bottom: 6px; }
+  .hero p { font-size: 14px; color: #cbd5e1; margin-bottom: 15px; }
+  .form { background: rgba(255,255,255,0.08); border: 1px solid rgba(46,196,182,0.4); padding: 12px; border-radius: 12px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .form select, .form input { padding: 10px; border-radius: 8px; border: none; min-width: 175px; }
+  .form button { padding: 10px 22px; border-radius: 8px; border: none; background: #2ec4b6; color: #071318; font-weight: bold; cursor: pointer; }
+  .kartlar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; width: 100%; max-width: 1100px; margin-top: 18px; }
+  @media (max-width: 768px) { .kartlar { grid-template-columns: repeat(2, 1fr); } .menu { display: none; } }
+  .kart { background: rgba(15,41,47,0.85); border: 1px solid rgba(46,196,182,0.3); border-radius: 10px; padding: 10px; text-align: center; cursor: pointer; }
+  .kart:hover { transform: translateY(-3px); border-color: #2ec4b6; }
+  .kart div { font-size: 20px; }
+  .kart h3 { font-size: 14px; }
+  .kart p { font-size: 11px; color: #94a3b8; }
+
+  /* Animasyonlu Yol Sahnesi */
+  .sahne { position: relative; width: 100%; height: 220px; margin-top: 15px; overflow: hidden; }
+  .evler { position: absolute; bottom: 98px; width: 100%; display: flex; justify-content: space-around; align-items: flex-end; z-index: 2; }
+  .ev-svg { width: 150px; height: 110px; }
+  .yol { position: absolute; bottom: 0; width: 100%; height: 100px; background: #222; border-top: 4px solid #64748b; z-index: 3; }
+  .serit { position: absolute; top: 52%; width: 100%; height: 6px; background: repeating-linear-gradient(to right, #fff 0 55px, transparent 55px 110px); }
+  .araba-kutu { position: absolute; bottom: 72px; left: -280px; z-index: 15; animation: surus 6.5s linear infinite; }
+  .kalkan { position: absolute; top: -12px; left: -14px; width: 255px; height: 108px; border-radius: 50% 50% 25px 25px; border: 2px solid #2ec4b6; background: rgba(46,196,182,0.12); box-shadow: 0 0 18px #2ec4b6; }
+  .araba-svg { width: 225px; height: 88px; }
+  .jant { transform-origin: center; transform-box: fill-box; animation: don 0.4s linear infinite; }
+
+  /* YENİ BÖLÜMLER: İstatistikler, Şirketler ve SSS */
+  .bolum { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+  .baslik { text-align: center; font-size: 24px; margin-bottom: 20px; color: #2ec4b6; }
+  body.acik .baslik { color: #0284c7; }
+  .istatistik-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; text-align: center; }
+  .kutu-bg { background: rgba(15,41,47,0.85); border: 1px solid rgba(46,196,182,0.3); border-radius: 12px; padding: 20px; }
+  .sayi { font-size: 32px; font-weight: 800; color: #ffbe0b; }
+  .sirketler { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .sirket-etiket { background: rgba(255,255,255,0.08); border: 1px solid rgba(46,196,182,0.3); padding: 10px 18px; border-radius: 8px; font-weight: 700; font-size: 14px; letter-spacing: 0.5px; }
+  
+  /* SSS Akordeon */
+  .sss-item { border-bottom: 1px solid rgba(255,255,255,0.15); padding: 12px 0; }
+  .sss-soru { width: 100%; text-align: left; background: none; border: none; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; }
+  .sss-cevap { display: none; margin-top: 8px; font-size: 14px; color: #cbd5e1; line-height: 1.5; }
+
+  /* Alt Bilgi (Footer) & Sabit Sağ Alt Butonlar */
+  .footer { background: rgba(6,16,23,0.9); border-top: 1px solid rgba(46,196,182,0.3); padding: 30px 20px; margin-top: 40px; text-align: center; font-size: 14px; }
+  .footer-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; text-align: left; }
+  .sabit-butonlar { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 10px; z-index: 90; }
+  .sabit-btn { padding: 12px 18px; border-radius: 30px; color: #fff; text-decoration: none; font-weight: bold; font-size: 14px; box-shadow: 0 5px 15px rgba(0,0,0,0.4); display: flex; align-items: center; gap: 8px; }
+  .wp-sabit { background: #25d366; }
+  .ara-sabit { background: #0284c7; }
+
+  /* Modal */
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 100; justify-content: center; align-items: center; }
+  .modal-ic { background: #0f292f; border: 2px solid #2ec4b6; border-radius: 14px; padding: 25px; width: 90%; max-width: 420px; text-align: center; }
+  .modal-ic button { background: #2ec4b6; color: #071318; border: none; padding: 8px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 15px; }
+
+  @keyframes surus { 0% { left: -280px; } 100% { left: 110%; } }
+  @keyframes don { 100% { transform: rotate(360deg); } }
+  @keyframes nabiz { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+</style>
+</head>
+<body>
+  <div class="yildizlar" id="yildizlar"></div>
+  <div class="ay"></div>
+
+  <div class="ust">
+    <div class="nav">
+      <div class="logo">🛡️ ELA <span>SİGORTA</span></div>
+      <div class="sag">
+        <ul class="menu">
+          <li><a href="#hizmetler">Hizmetler</a></li>
+          <li><a href="#sirketler">Anlaşmalı Şirketler</a></li>
+          <li><a href="#sss">SSS</a></li>
+          <li><a href="#iletisim">İletişim</a></li>
+        </ul>
+        <button class="acil-btn" onclick="document.getElementById('acilModal').style.display='flex'">🚨 7/24 Acil Yardım</button>
+        <button class="t-btn" id="tBtn" onclick="tema()">☀️ Açık Mod</button>
+      </div>
+    </div>
+
+    <div class="hero" id="hizmetler">
+      <h1>Ela Sigorta ile Hayatınızın Her Alanı Güvende</h1>
+      <p>Araç, sağlık, konut, iş yeri ve seyahat sigortalarında 20+ şirketten en uygun teklifi anında sunuyoruz.</p>
+      <form class="form" onsubmit="hesapla(event)">
+        <select id="tur" required>
+          <option value="">Sigorta Seçin</option>
+          <option value="Araç Sigortası">🚗 Kasko & Trafik</option>
+          <option value="Sağlık Sigortası">🏥 Tamamlayıcı Sağlık</option>
+          <option value="Konut & DASK">🏠 Konut & DASK</option>
+          <option value="İş Yeri Sigortası">🏢 İş Yeri Sigortası</option>
+          <option value="Seyahat Sigortası">✈️ Seyahat Sağlık</option>
+          <option value="Pati Sigortası">🐾 Evcil Hayvan</option>
+        </select>
+        <input type="text" id="bilgi" placeholder="Plaka / T.C. / Adres" required>
+        <input type="tel" id="tel" placeholder="05XX XXX XX XX" maxlength="11" oninput="telFormat(this)" required>
+        <button type="submit">Teklif Al</button>
+      </form>
+    </div>
+
+    <div class="kartlar">
+      <div class="kart kutu-bg" onclick="sec('Araç Sigortası')"><div>🚗</div><h3>Araç</h3><p>Kasko & Trafik</p></div>
+      <div class="kart kutu-bg" onclick="sec('Sağlık Sigortası')"><div>🏥</div><h3>Sağlık</h3><p>Özel & Tamamlayıcı</p></div>
+      <div class="kart kutu-bg" onclick="sec('Konut & DASK')"><div>🏠</div><h3>Konut</h3><p>DASK & Eşya</p></div>
+      <div class="kart kutu-bg" onclick="sec('İş Yeri Sigortası')"><div>🏢</div><h3>İş Yeri</h3><p>Ofis & Mağaza</p></div>
+      <div class="kart kutu-bg" onclick="sec('Seyahat Sigortası')"><div>✈️</div><h3>Seyahat</h3><p>Vize & Yurt Dışı</p></div>
+      <div class="kart kutu-bg" onclick="sec('Pati Sigortası')"><div>🐾</div><h3>Pati</h3><p>Kedi & Köpek</p></div>
+    </div>
+  </div>
+
+  <div class="sahne">
+    <div class="evler">
+      <svg class="ev-svg" viewBox="0 0 160 120">
+        <circle cx="20" cy="95" r="18" fill="#15803d"/><circle cx="140" cy="95" r="16" fill="#166534"/>
+        <rect x="35" y="52" width="90" height="63" fill="#fef3c7"/>
+        <polygon points="25,54 80,15 135,54" fill="#b91c1c"/>
+        <rect x="70" y="77" width="20" height="38" fill="#78350f"/>
+        <rect class="ev-cam" x="44" y="65" width="18" height="20" fill="#fbbf24"/>
+        <rect class="ev-cam" x="98" y="65" width="18" height="20" fill="#fbbf24"/>
+      </svg>
+      <svg class="ev-svg" viewBox="0 0 160 120">
+        <circle cx="18" cy="95" r="16" fill="#166534"/><circle cx="142" cy="92" r="20" fill="#15803d"/>
+        <rect x="30" y="30" width="100" height="85" fill="#e2e8f0"/>
+        <polygon points="22,32 80,5 138,32" fill="#1e3a8a"/>
+        <rect x="70" y="77" width="20" height="38" fill="#451a03"/>
+        <rect class="ev-cam" x="42" y="45" width="18" height="18" fill="#fde047"/>
+        <rect class="ev-cam" x="100" y="45" width="18" height="18" fill="#fde047"/>
+      </svg>
+    </div>
+
+    <div class="araba-kutu">
+      <div class="kalkan"></div>
+      <svg class="araba-svg" viewBox="0 0 250 95">
+        <path d="M22,68 L20,46 Q25,22 58,18 L128,18 Q155,20 180,38 Q218,40 226,55 L226,68 Q226,74 215,74 L28,74 Q20,74 22,68 Z" fill="#dc2626"/>
+        <path d="M60,22 L105,22 L105,38 L42,38 Z" fill="#cbd5e1"/>
+        <path d="M110,22 L132,22 L168,38 L110,38 Z" fill="#cbd5e1"/>
+        <path d="M214,47 L225,51 L223,57 L212,54 Z" fill="#fef08a"/>
+        <g class="jant"><circle cx="62" cy="74" r="17" fill="#111" stroke="#334155" stroke-width="3"/><circle cx="62" cy="74" r="8" fill="#e2e8f0"/></g>
+        <g class="jant"><circle cx="182" cy="74" r="17" fill="#111" stroke="#334155" stroke-width="3"/><circle cx="182" cy="74" r="8" fill="#e2e8f0"/></g>
+      </svg>
+    </div>
+    <div class="yol"><div class="serit"></div></div>
+  </div>
+  <!-- İSTATİSTİKLER -->
+  <section class="bolum">
+    <div class="istatistik-grid">
+      <div class="kutu-bg"><div class="sayi">20+</div><p>Anlaşmalı Sigorta Şirketi</p></div>
+      <div class="kutu-bg"><div class="sayi">5.000+</div><p>Mutlu Sigortalı Müşteri</p></div>
+      <div class="kutu-bg"><div class="sayi">7/24</div><p>Kesintisiz Hasar & Yol Yardım</p></div>
+      <div class="kutu-bg"><div class="sayi">%100</div><p>Hızlı Poliçe & Şeffaf Fiyat</p></div>
+    </div>
+  </section>
+
+  <!-- ANLAŞMALI SİGORTA ŞİRKETLERİ -->
+  <section class="bolum" id="sirketler">
+    <h2 class="baslik">Çalıştığımız Anlaşmalı Sigorta Şirketleri</h2>
+    <div class="sirketler">
+      <div class="sirket-etiket kutu-bg">ALLIANZ</div>
+      <div class="sirket-etiket kutu-bg">ANADOLU SİGORTA</div>
+      <div class="sirket-etiket kutu-bg">AXA SİGORTA</div>
+      <div class="sirket-etiket kutu-bg">AKSİGORTA</div>
+      <div class="sirket-etiket kutu-bg">TÜRKİYE SİGORTA</div>
+      <div class="sirket-etiket kutu-bg">SOMPO SİGORTA</div>
+      <div class="sirket-etiket kutu-bg">MAPFRE</div>
+      <div class="sirket-etiket kutu-bg">HDI SİGORTA</div>
+      <div class="sirket-etiket kutu-bg">HEPİYİ SİGORTA</div>
+    </div>
+  </section>
+
+  <!-- SIKÇA SORULAN SORULAR (SSS) -->
+  <section class="bolum" id="sss">
+    <h2 class="baslik">Sıkça Sorulan Sorular</h2>
+    <div class="kutu-bg">
+      <div class="sss-item">
+        <button class="sss-soru" onclick="sssAc(this)">Kasko hasarsızlık indirimim bozulur mu? <span>+</span></button>
+        <div class="sss-cevap">Mini onarım kapsamındaki küçük çizik/göçük işlemlerinde ve karşı tarafın %100 kusurlu olduğu kazalarda hasarsızlık indiriminiz bozulmaz.</div>
+      </div>
+      <div class="sss-item">
+        <button class="sss-soru" onclick="sssAc(this)">Tamamlayıcı Sağlık Sigortası neleri kapsar? <span>+</span></button>
+        <div class="sss-cevap">SGK anlaşmalı özel hastanelerde muayene, tahlil, röntgen ve yatarak tedavi masraflarını fark ücreti ödemeden karşılamanızı sağlar.</div>
+      </div>
+      <div class="sss-item" style="border:none;">
+        <button class="sss-soru" onclick="sssAc(this)">Poliçemi ne kadar sürede teslim alabilirim? <span>+</span></button>
+        <div class="sss-cevap">Onayınızın ardından poliçeniz dakikalar içinde düzenlenir ve PDF olarak WhatsApp veya e-posta adresinize gönderilir.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KURUMSAL ALT BİLGİ (FOOTER) -->
+  <footer class="footer" id="iletisim">
+    <div class="footer-grid">
+      <div>
+        <h3 style="color:#2ec4b6;margin-bottom:8px;">🛡️ ELA SİGORTA ACENTELİĞİ</h3>
+        <p>Hayatınızın her anında en doğru teminatlarla yanınızdayız.</p>
+      </div>
+      <div>
+        <h4 style="margin-bottom:8px;">📍 Adres & Çalışma Saatleri</h4>
+        <p>Balçova / İzmir, Türkiye</p>
+        <p>Hafta İçi: 09:00 - 18:30 | Cumartesi: 10:00 - 15:00</p>
+      </div>
+      <div>
+        <h4 style="margin-bottom:8px;">📞 Hızlı İletişim</h4>
+        <p>Telefon & WhatsApp: 0505 692 52 69</p>
+        <p>7/24 Acil Hasar ve Çekici Desteği</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SAĞ ALT SABİT BUTONLAR -->
+  <div class="sabit-butonlar">
+    <a href="tel:+905056925269" class="sabit-btn ara-sabit">📞 Hemen Ara</a>
+    <a href="#" onclick="direktWp(event)" class="sabit-btn wp-sabit">💬 WhatsApp Destek</a>
+  </div>
+
+  <!-- TEKLİF ONAY MODALI -->
+  <div class="modal" id="modal">
+    <div class="modal-ic">
+      <h2 style="color:#2ec4b6;">Ela Sigorta Teklifiniz</h2>
+      <div id="mBaslik" style="margin:8px 0;font-weight:bold;"></div>
+      <p id="mDetay" style="font-size:13px;"></p>
+      <button onclick="document.getElementById('modal').style.display='none'">Kapat</button>
+    </div>
+  </div>
+
+  <!-- 7/24 ACİL HASAR & ÇEKİCİ MODALI -->
+  <div class="modal" id="acilModal">
+    <div class="modal-ic" style="border-color:#ef4444;">
+      <h2 style="color:#ef4444;">🚨 7/24 Acil Hasar & Çekici</h2>
+      <p style="font-size:13px;margin:10px 0;line-height:1.5;text-align:left;">
+        <strong>1. Güvenlik:</strong> Aracınızı güvenli bir yere çekip reflektör koyun.<br>
+        <strong>2. Fotoğraf:</strong> Araçları hareket ettirmeden kaza açısını ve plakaları çekin.<br>
+        <strong>3. Tutanak & Destek:</strong> Çekici veya tutanak desteği için hemen bize ulaşın.
+      </p>
+      <a href="tel:+905056925269" style="display:inline-block;background:#ef4444;color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:8px;">📞 Acil Hattı Ara (0505 692 52 69)</a><br>
+      <button onclick="document.getElementById('acilModal').style.display='none'">Kapat</button>
+    </div>
+  </div>
+
+  <script>
+    const yAlani = document.getElementById('yildizlar');
+    for (let i = 0; i < 50; i++) {
+      const y = document.createElement('div');
+      y.className = 'yildiz';
+      y.style.width = y.style.height = '2px';
+      y.style.top = Math.random() * 100 + '%';
+      y.style.left = Math.random() * 100 + '%';
+      yAlani.appendChild(y);
+    }
+
+    function tema() {
+      document.body.classList.toggle('acik');
+      document.getElementById('tBtn').innerHTML = document.body.classList.contains('acik') ? '🌙 Karanlık Mod' : '☀️ Açık Mod';
+    }
+
+    function sec(ad) {
+      document.getElementById('tur').value = ad;
+      document.getElementById('bilgi').focus();
+    }
+
+    function telFormat(el) {
+      let s = el.value.replace(/\D/g, '');
+      if (s.length > 0 && s[0] === '5') s = '0' + s;
+      el.value = s;
+    }
+
+    function sssAc(btn) {
+      const cevap = btn.nextElementSibling;
+      const acikMi = cevap.style.display === 'block';
+      cevap.style.display = acikMi ? 'none' : 'block';
+      btn.querySelector('span').innerText = acikMi ? '+' : '-';
+    }
+
+    function direktWp(e) {
+      e.preventDefault();
+      const adres = "https://" + "api.whatsapp" + ".com/send?phone=905056925269&text=" + encodeURIComponent("Merhaba Ela Sigorta, bilgi almak istiyorum.");
+      window.open(adres, "_blank");
+    }
+
+    function hesapla(e) {
+      e.preventDefault();
+      const t = document.getElementById('tur').value;
+      const b = document.getElementById('bilgi').value.toUpperCase();
+      const tel = document.getElementById('tel').value;
+
+      if (!/^05[0-9]{9}$/.test(tel)) {
+        alert("Lütfen 05XX XXX XX XX formatında 11 haneli numara giriniz.");
+        return;
+      }
+
+      document.getElementById('mBaslik').innerText = t + " (" + b + ")";
+      document.getElementById('mDetay').innerText = tel + " numaralı telefonunuz için WhatsApp yönlendirmesi başlatıldı.";
+      document.getElementById('modal').style.display = 'flex';
+
+      const msg = "Merhaba Ela Sigorta, " + t + " için teklif almak istiyorum. Bilgi: " + b + " - Tel: " + tel;
+      const adres = "https://" + "api.whatsapp" + ".com/send?phone=905056925269&text=" + encodeURIComponent(msg);
+      window.open(adres, "_blank");
+    }
+  </script>
+</body>
+</html>
