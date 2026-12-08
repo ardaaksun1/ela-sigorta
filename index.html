@@ -166,7 +166,7 @@
           <option value="Pati Sigortası">🐾 Evcil Hayvan</option>
         </select>
         <input type="text" id="bilgi" placeholder="Plaka / T.C. / Adres" required>
-        <input type="tel" id="tel" placeholder="05XX XXX XX XX" maxlength="14" oninput="telFormat(this)" required>
+        <input type="tel" id="tel" placeholder="0505 111 11 11" maxlength="14" oninput="telFormat(this)" required>
         <button type="submit">Teklif Al</button>
       </form>
     </div>
@@ -576,7 +576,7 @@
       </div>
       <div>
         <h4 style="margin-bottom:8px;">📞 Hızlı İletişim</h4>
-        <p>Telefon & WhatsApp: <span id="footerNo"></span></p>
+        <p>Telefon & WhatsApp: 0505 111 11 11</p>
         <p>7/24 Acil Hasar ve Çekici Desteği</p>
       </div>
     </div>
@@ -584,8 +584,8 @@
 
   <!-- SAĞ ALT SABİT BUTONLAR -->
   <div class="sabit-butonlar">
-    <a id="araSabitBtn" href="#" class="sabit-btn ara-sabit">📞 Hemen Ara</a>
-    <a id="wpSabitBtn" href="#" target="_blank" rel="noopener noreferrer" class="sabit-btn wp-sabit">💬 WhatsApp Destek</a>
+    <a href="tel:+905051111111" class="sabit-btn ara-sabit">📞 Hemen Ara</a>
+    <a href="https://api.whatsapp.com/send?phone=905051111111&text=Merhaba%20Ela%20Sigorta%2C%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="sabit-btn wp-sabit">💬 WhatsApp Destek</a>
   </div>
 
   <!-- TEKLİF ONAY MODALI -->
@@ -608,25 +608,12 @@
         <strong>2. Fotoğraf:</strong> Araçları hareket ettirmeden kaza açısını ve plakaları çekin.<br>
         <strong>3. Tutanak & Destek:</strong> Çekici veya tutanak desteği için hemen bize ulaşın.
       </p>
-      <a id="acilAraBtn" href="#" style="display:inline-block;background:#ef4444;color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:8px;">📞 Acil Hattı Ara (<span id="acilNoMetin"></span>)</a><br>
+      <a href="tel:+905051111111" style="display:inline-block;background:#ef4444;color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:8px;">📞 Acil Hattı Ara (0505 111 11 11)</a><br>
       <button onclick="document.getElementById('acilModal').style.display='none'">Kapat</button>
     </div>
   </div>
 
   <script>
-    // Numara kod içinde düz metin yerine parçalı şekilde birleştirilir
-    const _n = ["0505", "692", "52", "69"];
-    const ulusalNo = _n.join("");
-    const formatliNo = _n[0] + " " + _n[1] + " " + _n[2] + " " + _n[3];
-    const uluslararasiNo = "90" + ulusalNo.slice(1);
-
-    document.getElementById("footerNo").textContent = formatliNo;
-    document.getElementById("acilNoMetin").textContent = formatliNo;
-    document.getElementById("araSabitBtn").href = "tel:+" + uluslararasiNo;
-    document.getElementById("acilAraBtn").href = "tel:+" + uluslararasiNo;
-    document.getElementById("wpSabitBtn").href =
-      "https://api.whatsapp.com/send?phone=" + uluslararasiNo + "&text=" + encodeURIComponent("Merhaba Ela Sigorta, bilgi almak istiyorum.");
-
     const yAlani = document.getElementById('yildizlar');
     for (let i = 0; i < 50; i++) {
       const y = document.createElement('div');
@@ -690,7 +677,7 @@
       }
 
       const msg = "Merhaba Ela Sigorta, " + t + " için teklif almak istiyorum. Bilgi: " + b + " - Tel: " + telRaw;
-      const adres = "https://api.whatsapp.com/send?phone=" + uluslararasiNo + "&text=" + encodeURIComponent(msg);
+      const adres = "https://api.whatsapp.com/send?phone=905051111111&text=" + encodeURIComponent(msg);
 
       document.getElementById('mBaslik').innerText = t + " (" + b + ")";
       document.getElementById('mDetay').innerText = telRaw + " numarası için teklif talebiniz hazırlandı. Bildirimi gördükten sonra WhatsApp'a Git butonuna basabilirsiniz.";
