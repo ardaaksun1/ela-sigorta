@@ -8,18 +8,21 @@
   * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; transition: background 0.3s, color 0.3s, border-color 0.3s; }
   html { scroll-behavior: smooth; }
   body { min-height: 100vh; overflow-x: hidden; background: linear-gradient(to bottom, #061017, #0d2530, #163b4a); color: #fff; position: relative; }
-  
+
   /* AÇIK MOD RENKLERİ */
   body.acik { background: linear-gradient(to bottom, #38bdf8, #bae6fd, #f0f9ff); color: #0f172a; }
   body.acik .nav, body.acik .bolum, body.acik .footer { border-color: rgba(0,0,0,0.1); }
   body.acik .menu a, body.acik .sss-soru { color: #1e293b; }
-  body.acik .hero p, body.acik .kart p, body.acik .sss-cevap, body.acik .footer p { color: #475569; }
-  body.acik .form, body.acik .kutu-bg { background: rgba(255,255,255,0.85); border-color: #0284c7; color: #0f172a; }
+  body.acik .hero p, body.acik .kart p, body.acik .sss-cevap, body.acik .footer p, body.acik .adim-kart p { color: #475569; }
+  body.acik .form, body.acik .kutu-bg, body.acik .adim-kart { background: rgba(255,255,255,0.85); border-color: #0284c7; color: #0f172a; }
   body.acik .form select, body.acik .form input { background: #fff; border: 1px solid #cbd5e1; color: #000; }
   body.acik .yildizlar { opacity: 0; }
   body.acik .ay { background: #f59e0b; box-shadow: 0 0 40px #f59e0b; }
-  body.acik .ev-cam { fill: #7dd3fc !important; }
+  body.acik .ev-cam-ic { fill: url(#camGunduz) !important; }
   body.acik .modal-ic { background: #fff; color: #0f172a; }
+  body.acik .far-isigi { opacity: 0.14; }
+  body.acik .kaldirim-ust { background: repeating-linear-gradient(to right, #cbd5e1 0 44px, #94a3b8 44px 88px); border-top-color: #e2e8f0; border-bottom-color: #475569; }
+  body.acik .yol-zemin { background: repeating-radial-gradient(circle at 20% 30%, rgba(255,255,255,0.04) 0 1px, transparent 1px 4px), linear-gradient(to bottom, #475569 0%, #334155 55%, #1e293b 100%); }
 
   /* Gökyüzü ve Üst Menü */
   .yildizlar { position: absolute; top: 0; left: 0; width: 100%; height: 650px; pointer-events: none; z-index: 0; }
@@ -37,13 +40,13 @@
   .t-btn { background: rgba(255,255,255,0.15); border: 1px solid #2ec4b6; color: inherit; padding: 6px 12px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 13px; }
 
   /* Hero, Form ve Kartlar */
-  .hero { text-align: center; margin-top: 18px; max-width: 850px; }
+  .hero { text-align: center; margin-top: 16px; max-width: 850px; }
   .hero h1 { font-size: 30px; margin-bottom: 6px; }
-  .hero p { font-size: 14px; color: #cbd5e1; margin-bottom: 15px; }
+  .hero p { font-size: 14px; color: #cbd5e1; margin-bottom: 14px; }
   .form { background: rgba(255,255,255,0.08); border: 1px solid rgba(46,196,182,0.4); padding: 12px; border-radius: 12px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
   .form select, .form input { padding: 10px; border-radius: 8px; border: none; min-width: 175px; }
   .form button { padding: 10px 22px; border-radius: 8px; border: none; background: #2ec4b6; color: #071318; font-weight: bold; cursor: pointer; }
-  .kartlar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; width: 100%; max-width: 1100px; margin-top: 18px; }
+  .kartlar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; width: 100%; max-width: 1100px; margin-top: 16px; }
   @media (max-width: 768px) { .kartlar { grid-template-columns: repeat(2, 1fr); } .menu { display: none; } }
   .kart { background: rgba(15,41,47,0.85); border: 1px solid rgba(46,196,182,0.3); border-radius: 10px; padding: 10px; text-align: center; cursor: pointer; }
   .kart:hover { transform: translateY(-3px); border-color: #2ec4b6; }
@@ -51,19 +54,47 @@
   .kart h3 { font-size: 14px; }
   .kart p { font-size: 11px; color: #94a3b8; }
 
-  /* Animasyonlu Yol Sahnesi */
-  .sahne { position: relative; width: 100%; height: 220px; margin-top: 15px; overflow: hidden; }
-  .evler { position: absolute; bottom: 98px; width: 100%; display: flex; justify-content: space-around; align-items: flex-end; z-index: 2; }
-  .ev-svg { width: 150px; height: 110px; }
-  .yol { position: absolute; bottom: 0; width: 100%; height: 100px; background: #222; border-top: 4px solid #64748b; z-index: 3; }
-  .serit { position: absolute; top: 52%; width: 100%; height: 6px; background: repeating-linear-gradient(to right, #fff 0 55px, transparent 55px 110px); }
-  .araba-kutu { position: absolute; bottom: 72px; left: -280px; z-index: 15; animation: surus 6.5s linear infinite; }
-  .kalkan { position: absolute; top: -12px; left: -14px; width: 255px; height: 108px; border-radius: 50% 50% 25px 25px; border: 2px solid #2ec4b6; background: rgba(46,196,182,0.12); box-shadow: 0 0 18px #2ec4b6; }
-  .araba-svg { width: 225px; height: 88px; }
-  .jant { transform-origin: center; transform-box: fill-box; animation: don 0.4s linear infinite; }
+  /* Sahne: Gerçeğe Yakın Mimari Evler, Bahçe, Otopark ve Araba */
+  .sahne { position: relative; width: 100%; height: 255px; margin-top: 12px; overflow: hidden; }
+  .evler { position: absolute; bottom: 96px; width: 100%; display: flex; justify-content: space-around; align-items: flex-end; padding: 0 3%; z-index: 4; pointer-events: none; }
+  .ev-svg { width: 340px; height: 160px; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.45)); }
 
-  /* YENİ BÖLÜMLER: İstatistikler, Şirketler ve SSS */
-  .bolum { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+  .yol-alani { position: absolute; bottom: 0; left: 0; width: 100%; height: 100px; z-index: 3; overflow: hidden; }
+  .kaldirim-ust { position: relative; width: 100%; height: 13px; background: repeating-linear-gradient(to right, #94a3b8 0 44px, #64748b 44px 88px); border-top: 2px solid #cbd5e1; border-bottom: 2px solid #334155; }
+  .yol-zemin { position: relative; width: 100%; height: 87px; background: repeating-radial-gradient(circle at 20% 30%, rgba(255,255,255,0.035) 0 1px, transparent 1px 4px), linear-gradient(to bottom, #27303f 0%, #1b222e 55%, #131822 100%); overflow: hidden; }
+  .yol-kenar-cizgi { position: absolute; bottom: 10px; left: 0; width: 100%; height: 3px; background: rgba(248, 250, 252, 0.55); }
+  .serit { position: absolute; top: 40px; left: 0; width: 200%; height: 5px; background: repeating-linear-gradient(to right, #facc15 0 64px, transparent 64px 128px); box-shadow: 0 0 6px rgba(250, 204, 21, 0.25); animation: seritAkar 0.8s linear infinite; }
+
+  .araba-kutu { position: absolute; bottom: 13px; left: -320px; z-index: 15; cursor: pointer; will-change: transform; animation: surus 8.5s linear infinite; }
+  .araba-govde-grup { will-change: transform; animation: suspansiyon 0.55s ease-in-out infinite; }
+  .araba-golge { position: absolute; bottom: -2px; left: 18px; width: 214px; height: 14px; border-radius: 50%; background: rgba(0, 0, 0, 0.68); filter: blur(4px); animation: golgeEsneme 0.55s ease-in-out infinite; }
+  .far-isigi { position: absolute; top: 41px; left: 234px; width: 175px; height: 46px; background: linear-gradient(to right, rgba(254, 240, 138, 0.52), rgba(254, 240, 138, 0)); clip-path: polygon(0 35%, 100% 0%, 100% 100%, 0 70%); pointer-events: none; filter: blur(2.5px); }
+
+  .kalkan { position: absolute; top: -14px; left: -20px; width: 282px; height: 116px; border-radius: 50% 50% 26px 26px; border: 2px solid rgba(46,196,182,0.85); background: radial-gradient(circle at 50% 25%, rgba(46,196,182,0.22), rgba(46,196,182,0.05)); box-shadow: 0 0 18px rgba(46,196,182,0.65), inset 0 0 14px rgba(46,196,182,0.25); transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease; }
+  .araba-kutu.kalkan-aktif .kalkan {
+    transform: scale(1.06);
+    border-color: #ffbe0b;
+    background: radial-gradient(circle at 50% 25%, rgba(255,190,11,0.28), rgba(46,196,182,0.22));
+    box-shadow: 0 0 34px #2ec4b6, 0 0 16px #ffbe0b;
+    animation: kalkanNabiz 0.8s ease-in-out infinite;
+  }
+  .kalkan-rozet {
+    position: absolute; top: -36px; left: 50%; transform: translateX(-50%) translateY(6px); opacity: 0; pointer-events: none; white-space: nowrap;
+    background: rgba(15,41,47,0.95); color: #ffbe0b; border: 1px solid #2ec4b6; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .araba-kutu.kalkan-aktif .kalkan-rozet { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .araba-svg { width: 242px; height: 96px; position: relative; z-index: 2; }
+  .jant { transform-origin: center; transform-box: fill-box; animation: don 0.35s linear infinite; }
+
+  /* 3 Adımlı Süreç Şeridi */
+  .surec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px; }
+  .adim-kart { background: rgba(15,41,47,0.85); border: 1px solid rgba(46,196,182,0.3); border-radius: 12px; padding: 18px; position: relative; }
+  .adim-no { display: inline-block; background: #2ec4b6; color: #071318; font-weight: 800; font-size: 12px; padding: 3px 10px; border-radius: 999px; margin-bottom: 10px; }
+  .adim-kart h3 { font-size: 16px; margin-bottom: 6px; }
+  .adim-kart p { font-size: 13px; color: #cbd5e1; line-height: 1.45; }
+
+  /* Bölümler: İstatistikler, Şirketler ve SSS */
+  .bolum { max-width: 1100px; margin: 36px auto; padding: 0 20px; }
   .baslik { text-align: center; font-size: 24px; margin-bottom: 20px; color: #2ec4b6; }
   body.acik .baslik { color: #0284c7; }
   .istatistik-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; text-align: center; }
@@ -71,7 +102,7 @@
   .sayi { font-size: 32px; font-weight: 800; color: #ffbe0b; }
   .sirketler { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
   .sirket-etiket { background: rgba(255,255,255,0.08); border: 1px solid rgba(46,196,182,0.3); padding: 10px 18px; border-radius: 8px; font-weight: 700; font-size: 14px; letter-spacing: 0.5px; }
-  
+
   /* SSS Akordeon */
   .sss-item { border-bottom: 1px solid rgba(255,255,255,0.15); padding: 12px 0; }
   .sss-soru { width: 100%; text-align: left; background: none; border: none; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; }
@@ -88,10 +119,16 @@
   /* Modal */
   .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 100; justify-content: center; align-items: center; }
   .modal-ic { background: #0f292f; border: 2px solid #2ec4b6; border-radius: 14px; padding: 25px; width: 90%; max-width: 420px; text-align: center; }
-  .modal-ic button { background: #2ec4b6; color: #071318; border: none; padding: 8px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 15px; }
+  .modal-ic button, .wp-gonder-btn { background: #2ec4b6; color: #071318; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 12px; text-decoration: none; display: inline-block; }
+  .wp-gonder-btn { background: #25d366; color: #fff; }
+  .kapat-btn { background: transparent !important; color: inherit !important; border: 1px solid rgba(148,163,184,0.5) !important; margin-left: 8px; }
 
-  @keyframes surus { 0% { left: -280px; } 100% { left: 110%; } }
+  @keyframes surus { 0% { transform: translateX(0); } 100% { transform: translateX(calc(100vw + 680px)); } }
+  @keyframes seritAkar { 0% { transform: translateX(0); } 100% { transform: translateX(-128px); } }
+  @keyframes suspansiyon { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-2.2px) rotate(-0.45deg); } }
+  @keyframes golgeEsneme { 0%, 100% { transform: scaleX(1); opacity: 0.68; } 50% { transform: scaleX(0.94); opacity: 0.48; } }
   @keyframes don { 100% { transform: rotate(360deg); } }
+  @keyframes kalkanNabiz { 0%, 100% { box-shadow: 0 0 28px #2ec4b6, 0 0 12px #ffbe0b; } 50% { box-shadow: 0 0 42px #2ec4b6, 0 0 22px #ffbe0b; } }
   @keyframes nabiz { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
 </style>
 </head>
@@ -105,6 +142,7 @@
       <div class="sag">
         <ul class="menu">
           <li><a href="#hizmetler">Hizmetler</a></li>
+          <li><a href="#surec">Nasıl Çalışır?</a></li>
           <li><a href="#sirketler">Anlaşmalı Şirketler</a></li>
           <li><a href="#sss">SSS</a></li>
           <li><a href="#iletisim">İletişim</a></li>
@@ -128,7 +166,7 @@
           <option value="Pati Sigortası">🐾 Evcil Hayvan</option>
         </select>
         <input type="text" id="bilgi" placeholder="Plaka / T.C. / Adres" required>
-        <input type="tel" id="tel" placeholder="05XX XXX XX XX" maxlength="11" oninput="telFormat(this)" required>
+        <input type="tel" id="tel" placeholder="05XX XXX XX XX" maxlength="14" oninput="telFormat(this)" required>
         <button type="submit">Teklif Al</button>
       </form>
     </div>
@@ -145,37 +183,384 @@
 
   <div class="sahne">
     <div class="evler">
-      <svg class="ev-svg" viewBox="0 0 160 120">
-        <circle cx="20" cy="95" r="18" fill="#15803d"/><circle cx="140" cy="95" r="16" fill="#166534"/>
-        <rect x="35" y="52" width="90" height="63" fill="#fef3c7"/>
-        <polygon points="25,54 80,15 135,54" fill="#b91c1c"/>
-        <rect x="70" y="77" width="20" height="38" fill="#78350f"/>
-        <rect class="ev-cam" x="44" y="65" width="18" height="20" fill="#fbbf24"/>
-        <rect class="ev-cam" x="98" y="65" width="18" height="20" fill="#fbbf24"/>
+      <!-- 1. GERÇEKÇİ MİMARİ MÜSTAKİL EV + BAHÇE + KAPALI OTOPARK -->
+      <svg class="ev-svg" viewBox="0 0 360 170">
+        <defs>
+          <linearGradient id="siva1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f5f0e6"/>
+            <stop offset="70%" stop-color="#e7dec8"/>
+            <stop offset="100%" stop-color="#cfc3a8"/>
+          </linearGradient>
+          <linearGradient id="siva1Golge" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#cfc3a8"/>
+            <stop offset="100%" stop-color="#b8aa8c"/>
+          </linearGradient>
+          <linearGradient id="kiremit1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#b94a3e"/>
+            <stop offset="60%" stop-color="#8f3229"/>
+            <stop offset="100%" stop-color="#5e1e18"/>
+          </linearGradient>
+          <linearGradient id="camGece" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fde68a"/>
+            <stop offset="65%" stop-color="#f59e0b"/>
+            <stop offset="100%" stop-color="#b45309"/>
+          </linearGradient>
+          <linearGradient id="camGunduz" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#bae6fd"/>
+            <stop offset="50%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#0369a1"/>
+          </linearGradient>
+          <linearGradient id="cimGerçek" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#3f7d3a"/>
+            <stop offset="55%" stop-color="#2d5e29"/>
+            <stop offset="100%" stop-color="#1d3f1a"/>
+          </linearGradient>
+          <linearGradient id="garajIc" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0f172a"/>
+            <stop offset="100%" stop-color="#1e293b"/>
+          </linearGradient>
+          <linearGradient id="parkArac1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#94a3b8"/>
+            <stop offset="45%" stop-color="#475569"/>
+            <stop offset="100%" stop-color="#1e293b"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Arka Plan Katmanlı Ağaç (Gölge + Orta + Işık Yaprak Kümeleri) -->
+        <rect x="24" y="102" width="7" height="34" rx="2" fill="#4a321f"/>
+        <ellipse cx="27" cy="88" rx="22" ry="19" fill="#1e4620"/>
+        <ellipse cx="21" cy="84" rx="15" ry="14" fill="#2d6a30"/>
+        <ellipse cx="33" cy="86" rx="14" ry="13" fill="#3a833d"/>
+        <ellipse cx="26" cy="79" rx="11" ry="9" fill="#4c9a50" opacity="0.7"/>
+
+        <!-- Taş Kaplama Baca -->
+        <rect x="150" y="20" width="16" height="28" rx="1.5" fill="#7c2d26"/>
+        <rect x="150" y="20" width="5" height="28" fill="#5e1e18" opacity="0.6"/>
+        <rect x="148" y="18" width="20" height="4" rx="1" fill="#475569"/>
+
+        <!-- Ev Ana Kütlesi + Yan Perspektif Derinlik -->
+        <rect x="48" y="62" width="124" height="74" rx="2" fill="url(#siva1)"/>
+        <rect x="156" y="62" width="16" height="74" fill="url(#siva1Golge)"/>
+        <!-- Subasman Taş Kaide -->
+        <rect x="48" y="128" width="124" height="8" fill="#64748b"/>
+
+        <!-- Kırma Çatı + Saçak Altı Gölgesi -->
+        <polygon points="46,62 110,20 174,62" fill="#3f1612"/>
+        <polygon points="38,61 110,16 182,61" fill="url(#kiremit1)"/>
+        <line x1="65" y1="45" x2="155" y2="45" stroke="#5e1e18" stroke-width="1" opacity="0.5"/>
+        <line x1="85" y1="32" x2="135" y2="32" stroke="#5e1e18" stroke-width="1" opacity="0.5"/>
+
+        <!-- Ahşap Giriş Kapısı + Sundurma -->
+        <rect x="94" y="83" width="32" height="4" rx="1" fill="#5e1e18"/>
+        <rect x="98" y="87" width="24" height="49" rx="1.5" fill="#5c341b"/>
+        <rect x="102" y="92" width="16" height="16" rx="1" fill="url(#camGece)"/>
+        <circle cx="118" cy="112" r="1.6" fill="#cbd5e1"/>
+
+        <!-- Pencereler (Derin Pervaz + Cam Yansıması) -->
+        <rect x="60" y="76" width="28" height="25" rx="1.5" fill="#334155"/>
+        <rect class="ev-cam-ic" x="62" y="78" width="24" height="21" fill="url(#camGece)"/>
+        <line x1="74" y1="78" x2="74" y2="99" stroke="#334155" stroke-width="1.5"/>
+        <line x1="62" y1="88" x2="86" y2="88" stroke="#334155" stroke-width="1.2"/>
+        <polygon points="63,79 71,79 65,97 63,97" fill="#ffffff" opacity="0.28"/>
+        <rect x="58" y="101" width="32" height="3" fill="#94a3b8"/>
+
+        <rect x="132" y="76" width="28" height="25" rx="1.5" fill="#334155"/>
+        <rect class="ev-cam-ic" x="134" y="78" width="24" height="21" fill="url(#camGece)"/>
+        <line x1="146" y1="78" x2="146" y2="99" stroke="#334155" stroke-width="1.5"/>
+        <line x1="134" y1="88" x2="158" y2="88" stroke="#334155" stroke-width="1.2"/>
+        <polygon points="135,79 143,79 137,97 135,97" fill="#ffffff" opacity="0.28"/>
+        <rect x="130" y="101" width="32" height="3" fill="#94a3b8"/>
+
+        <!-- Üstü Kapalı Garaj / Pergola -->
+        <rect x="172" y="76" width="154" height="60" fill="url(#garajIc)"/>
+        <polygon points="170,76 332,76 327,69 170,69" fill="#5e1e18"/>
+        <rect x="246" y="76" width="5" height="60" fill="#334155"/>
+        <rect x="320" y="76" width="6" height="60" fill="#334155"/>
+
+        <!-- Garaj İçindeki Metalik Gri Sedan -->
+        <g transform="translate(186, 98)">
+          <ellipse cx="62" cy="31" rx="54" ry="4" fill="#000" opacity="0.65"/>
+          <path d="M8,28 L8,19 Q10,15 21,14 L36,5 Q43,3 55,3 L78,3 Q86,3 92,9 L102,14 L116,16 Q121,17 121,22 L121,28 Z" fill="url(#parkArac1)"/>
+          <path d="M38,6 L57,6 L57,14 L25,14 Z" fill="#cbd5e1" opacity="0.8"/>
+          <path d="M61,6 L78,6 Q84,6 88,10 L95,14 L61,14 Z" fill="#cbd5e1" opacity="0.8"/>
+          <circle cx="29" cy="28" r="8" fill="#090d16"/><circle cx="29" cy="28" r="4.2" fill="#94a3b8"/>
+          <circle cx="95" cy="28" r="8" fill="#090d16"/><circle cx="95" cy="28" r="4.2" fill="#94a3b8"/>
+        </g>
+
+        <!-- Doğal Bahçe Çimi (Kaldırıma Tam Oturur) -->
+        <rect x="6" y="136" width="346" height="34" fill="url(#cimGerçek)"/>
+        <!-- Çim Doku Çizgileri -->
+        <path d="M18,144 L20,140 M35,152 L37,148 M64,146 L66,142 M152,149 L154,145" stroke="#4c9a50" stroke-width="1.2" opacity="0.6"/>
+
+        <!-- Bahçe Peyzaj Çalıları -->
+        <ellipse cx="44" cy="135" rx="11" ry="6" fill="#234d20"/>
+        <ellipse cx="56" cy="136" rx="8" ry="5" fill="#367532"/>
+        <ellipse cx="164" cy="135" rx="9" ry="5" fill="#234d20"/>
+
+        <!-- Alçak Bahçe Duvarı + Ferforje Parmaklık -->
+        <rect x="10" y="131" width="82" height="5" fill="#94a3b8"/>
+        <rect x="132" y="131" width="40" height="5" fill="#94a3b8"/>
+        <g stroke="#cbd5e1" stroke-width="1.4">
+          <line x1="16" y1="122" x2="16" y2="131"/><line x1="26" y1="122" x2="26" y2="131"/>
+          <line x1="36" y1="122" x2="36" y2="131"/><line x1="46" y1="122" x2="46" y2="131"/>
+          <line x1="56" y1="122" x2="56" y2="131"/><line x1="66" y1="122" x2="66" y2="131"/>
+          <line x1="76" y1="122" x2="76" y2="131"/><line x1="86" y1="122" x2="86" y2="131"/>
+          <line x1="12" y1="123" x2="90" y2="123"/>
+          <line x1="138" y1="122" x2="138" y2="131"/><line x1="148" y1="122" x2="148" y2="131"/>
+          <line x1="158" y1="122" x2="158" y2="131"/><line x1="168" y1="122" x2="168" y2="131"/>
+          <line x1="134" y1="123" x2="170" y2="123"/>
+        </g>
+
+        <!-- Bahçeden Kaldırıma Bağlanan Kilit Taşı Yürüyüş Yolu -->
+        <polygon points="98,136 122,136 128,170 92,170" fill="#cbd5e1"/>
+        <polygon points="98,136 102,136 96,170 92,170" fill="#94a3b8"/>
+        <polygon points="118,136 122,136 128,170 124,170" fill="#94a3b8"/>
+        <line x1="96" y1="147" x2="124" y2="147" stroke="#94a3b8" stroke-width="1"/>
+        <line x1="94" y1="158" x2="126" y2="158" stroke="#94a3b8" stroke-width="1"/>
+
+        <!-- Otoparktan Doğrudan Yola Bağlanan Beton/Asfalt Rampalı Yol -->
+        <polygon points="175,136 322,136 332,170 168,170" fill="#475569"/>
+        <polygon points="175,136 180,136 173,170 168,170" fill="#94a3b8"/>
+        <polygon points="317,136 322,136 332,170 327,170" fill="#94a3b8"/>
+        <line x1="248" y1="139" x2="250" y2="167" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.6"/>
       </svg>
-      <svg class="ev-svg" viewBox="0 0 160 120">
-        <circle cx="18" cy="95" r="16" fill="#166534"/><circle cx="142" cy="92" r="20" fill="#15803d"/>
-        <rect x="30" y="30" width="100" height="85" fill="#e2e8f0"/>
-        <polygon points="22,32 80,5 138,32" fill="#1e3a8a"/>
-        <rect x="70" y="77" width="20" height="38" fill="#451a03"/>
-        <rect class="ev-cam" x="42" y="45" width="18" height="18" fill="#fde047"/>
-        <rect class="ev-cam" x="100" y="45" width="18" height="18" fill="#fde047"/>
+
+      <!-- 2. GERÇEKÇİ MODERN VİLLA + BAHÇE + KAPALI OTOPARK -->
+      <svg class="ev-svg" viewBox="0 0 360 170">
+        <defs>
+          <linearGradient id="siva2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f8fafc"/>
+            <stop offset="65%" stop-color="#e2e8f0"/>
+            <stop offset="100%" stop-color="#cbd5e1"/>
+          </linearGradient>
+          <linearGradient id="ahsapKaplama" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#92400e"/>
+            <stop offset="100%" stop-color="#451a03"/>
+          </linearGradient>
+          <linearGradient id="catiModern" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#334155"/>
+            <stop offset="100%" stop-color="#0f172a"/>
+          </linearGradient>
+          <linearGradient id="parkArac2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="55%" stop-color="#cbd5e1"/>
+            <stop offset="100%" stop-color="#64748b"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Sol Tarafta Modern Kapalı Otopark -->
+        <rect x="24" y="76" width="152" height="60" fill="url(#garajIc)"/>
+        <polygon points="20,76 178,76 178,69 25,69" fill="url(#catiModern)"/>
+        <rect x="26" y="76" width="6" height="60" fill="#334155"/>
+        <rect x="100" y="76" width="5" height="60" fill="#334155"/>
+
+        <!-- Garaj İçindeki Beyaz SUV -->
+        <g transform="translate(40, 95)">
+          <ellipse cx="64" cy="34" rx="55" ry="4" fill="#000" opacity="0.65"/>
+          <path d="M8,31 L8,20 Q10,16 21,15 L34,4 Q40,2 58,2 L88,2 Q96,2 100,8 L106,16 L117,18 Q121,19 121,24 L121,31 Z" fill="url(#parkArac2)"/>
+          <rect x="37" y="5" width="23" height="10" rx="1" fill="#334155"/>
+          <rect x="64" y="5" width="25" height="10" rx="1" fill="#334155"/>
+          <circle cx="29" cy="31" r="8.5" fill="#090d16"/><circle cx="29" cy="31" r="4.5" fill="#cbd5e1"/>
+          <circle cx="96" cy="31" r="8.5" fill="#090d16"/><circle cx="96" cy="31" r="4.5" fill="#cbd5e1"/>
+        </g>
+
+        <!-- Modern İki Katlı Villa Gövdesi -->
+        <rect x="176" y="42" width="128" height="94" rx="2" fill="url(#siva2)"/>
+        <!-- Mimari Ahşap Cephe Paneli -->
+        <rect x="176" y="42" width="44" height="94" fill="url(#ahsapKaplama)"/>
+        <!-- Modern Düz/Eğimli Çatı Saçağı -->
+        <polygon points="168,42 240,18 312,42" fill="#1e293b"/>
+        <rect x="166" y="40" width="148" height="5" fill="#0f172a"/>
+        <!-- Subasman -->
+        <rect x="176" y="128" width="128" height="8" fill="#475569"/>
+
+        <!-- Üst Kat Geniş Camlar -->
+        <rect x="184" y="52" width="28" height="24" rx="1" fill="#0f172a"/>
+        <rect class="ev-cam-ic" x="186" y="54" width="24" height="20" fill="url(#camGece)"/>
+        <polygon points="187,55 195,55 189,73 187,73" fill="#ffffff" opacity="0.28"/>
+
+        <rect x="234" y="52" width="56" height="24" rx="1" fill="#0f172a"/>
+        <rect class="ev-cam-ic" x="236" y="54" width="25" height="20" fill="url(#camGece)"/>
+        <rect class="ev-cam-ic" x="263" y="54" width="25" height="20" fill="url(#camGece)"/>
+        <!-- Cam Balkon Korkuluğu -->
+        <rect x="232" y="68" width="60" height="9" fill="rgba(148,163,184,0.35)" stroke="#64748b" stroke-width="0.8"/>
+
+        <!-- Alt Kat Giriş Kapısı + Geniş Salon Camı -->
+        <rect x="186" y="88" width="24" height="48" rx="1" fill="#1e293b"/>
+        <rect x="190" y="92" width="6" height="38" fill="#38bdf8" opacity="0.7"/>
+        <circle cx="205" cy="112" r="1.5" fill="#e2e8f0"/>
+
+        <rect x="234" y="88" width="56" height="28" rx="1" fill="#0f172a"/>
+        <rect class="ev-cam-ic" x="236" y="90" width="52" height="24" fill="url(#camGece)"/>
+        <line x1="262" y1="90" x2="262" y2="114" stroke="#0f172a" stroke-width="1.8"/>
+        <polygon points="238,91 248,91 241,113 238,113" fill="#ffffff" opacity="0.25"/>
+
+        <!-- Sağ Bahçe Katmanlı Ağacı -->
+        <rect x="326" y="102" width="7" height="34" rx="2" fill="#4a321f"/>
+        <ellipse cx="329" cy="88" rx="22" ry="19" fill="#1e4620"/>
+        <ellipse cx="323" cy="84" rx="15" ry="14" fill="#2d6a30"/>
+        <ellipse cx="335" cy="86" rx="14" ry="13" fill="#3a833d"/>
+
+        <!-- Doğal Bahçe Çimi -->
+        <rect x="8" y="136" width="346" height="34" fill="url(#cimGerçek)"/>
+        <path d="M220,148 L222,144 M276,153 L278,149 M312,145 L314,141" stroke="#4c9a50" stroke-width="1.2" opacity="0.6"/>
+
+        <!-- Peyzaj Çalıları -->
+        <ellipse cx="222" cy="135" rx="9" ry="5" fill="#234d20"/>
+        <ellipse cx="308" cy="135" rx="11" ry="6" fill="#234d20"/>
+        <ellipse cx="318" cy="136" rx="8" ry="5" fill="#367532"/>
+
+        <!-- Alçak Bahçe Duvarı + Ferforje Parmaklık -->
+        <rect x="218" y="131" width="128" height="5" fill="#94a3b8"/>
+        <g stroke="#cbd5e1" stroke-width="1.4">
+          <line x1="224" y1="122" x2="224" y2="131"/><line x1="234" y1="122" x2="234" y2="131"/>
+          <line x1="244" y1="122" x2="244" y2="131"/><line x1="254" y1="122" x2="254" y2="131"/>
+          <line x1="264" y1="122" x2="264" y2="131"/><line x1="274" y1="122" x2="274" y2="131"/>
+          <line x1="284" y1="122" x2="284" y2="131"/><line x1="294" y1="122" x2="294" y2="131"/>
+          <line x1="304" y1="122" x2="304" y2="131"/><line x1="314" y1="122" x2="314" y2="131"/>
+          <line x1="324" y1="122" x2="324" y2="131"/><line x1="334" y1="122" x2="334" y2="131"/>
+          <line x1="220" y1="123" x2="342" y2="123"/>
+        </g>
+
+        <!-- Otoparktan Yola Bağlanan Çıkış Yolu -->
+        <polygon points="26,136 172,136 180,170 18,170" fill="#475569"/>
+        <polygon points="26,136 31,136 23,170 18,170" fill="#94a3b8"/>
+        <polygon points="167,136 172,136 180,170 175,170" fill="#94a3b8"/>
+        <line x1="99" y1="139" x2="99" y2="167" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.6"/>
+
+        <!-- Villa Bahçe Kapısından Yola Bağlanan Taş Yürüyüş Yolu -->
+        <polygon points="186,136 210,136 216,170 180,170" fill="#cbd5e1"/>
+        <polygon points="186,136 190,136 184,170 180,170" fill="#94a3b8"/>
+        <polygon points="206,136 210,136 216,170 212,170" fill="#94a3b8"/>
+        <line x1="184" y1="147" x2="212" y2="147" stroke="#94a3b8" stroke-width="1"/>
+        <line x1="182" y1="158" x2="214" y2="158" stroke="#94a3b8" stroke-width="1"/>
       </svg>
     </div>
 
-    <div class="araba-kutu">
-      <div class="kalkan"></div>
-      <svg class="araba-svg" viewBox="0 0 250 95">
-        <path d="M22,68 L20,46 Q25,22 58,18 L128,18 Q155,20 180,38 Q218,40 226,55 L226,68 Q226,74 215,74 L28,74 Q20,74 22,68 Z" fill="#dc2626"/>
-        <path d="M60,22 L105,22 L105,38 L42,38 Z" fill="#cbd5e1"/>
-        <path d="M110,22 L132,22 L168,38 L110,38 Z" fill="#cbd5e1"/>
-        <path d="M214,47 L225,51 L223,57 L212,54 Z" fill="#fef08a"/>
-        <g class="jant"><circle cx="62" cy="74" r="17" fill="#111" stroke="#334155" stroke-width="3"/><circle cx="62" cy="74" r="8" fill="#e2e8f0"/></g>
-        <g class="jant"><circle cx="182" cy="74" r="17" fill="#111" stroke="#334155" stroke-width="3"/><circle cx="182" cy="74" r="8" fill="#e2e8f0"/></g>
-      </svg>
+    <div class="araba-kutu" id="arabaKutu" onclick="kalkanOneCikar()" title="Koruma kalkanını öne çıkarmak için tıklayın">
+      <div class="kalkan-rozet">🛡️ Kalkan Aktif · 7/24 Güvence</div>
+      <div class="araba-golge"></div>
+      <div class="araba-govde-grup">
+        <div class="far-isigi"></div>
+        <div class="kalkan"></div>
+        <!-- GERÇEKÇİ METALİK KIRMIZI SEDAN -->
+        <svg class="araba-svg" viewBox="0 0 264 100">
+          <defs>
+            <linearGradient id="metalikKirmizi" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ff6b6b"/>
+              <stop offset="22%" stop-color="#dc2626"/>
+              <stop offset="52%" stop-color="#991b1b"/>
+              <stop offset="78%" stop-color="#ef4444"/>
+              <stop offset="100%" stop-color="#450a0a"/>
+            </linearGradient>
+            <linearGradient id="camGerçekArac" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#e2e8f0"/>
+              <stop offset="40%" stop-color="#475569"/>
+              <stop offset="100%" stop-color="#0f172a"/>
+            </linearGradient>
+            <radialGradient id="lastikGradyan" cx="50%" cy="50%" r="50%">
+              <stop offset="60%" stop-color="#18181b"/>
+              <stop offset="85%" stop-color="#27272a"/>
+              <stop offset="100%" stop-color="#09090b"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Marşpiyel / Difüzör Alt Etek -->
+          <rect x="26" y="72" width="210" height="7" rx="3.5" fill="#18181b"/>
+          <!-- Ana Aerodinamik Gövde -->
+          <path d="M16,68 L17,49 Q20,42 36,39 L56,36 L82,16 Q91,12 106,12 L148,12 Q161,12 170,21 L191,38 L234,42 Q247,44 249,54 L249,68 Q249,74 237,74 L27,74 Q16,74 16,68 Z" fill="url(#metalikKirmizi)"/>
+
+          <!-- Kaporta Işık Kırılımı ve Omuz Çizgisi -->
+          <path d="M24,49 L242,51" stroke="#fecaca" stroke-width="1.2" opacity="0.65"/>
+          <path d="M36,61 L234,62" stroke="#450a0a" stroke-width="1.3" opacity="0.55"/>
+          <!-- Kapı Panelleri & Krom Kapı Kolları -->
+          <path d="M98,19 L98,71" stroke="#450a0a" stroke-width="1" opacity="0.6"/>
+          <path d="M142,17 L142,71" stroke="#450a0a" stroke-width="1" opacity="0.6"/>
+          <rect x="106" y="45" width="10" height="2.6" rx="1.3" fill="#f1f5f9"/>
+          <rect x="150" y="45" width="10" height="2.6" rx="1.3" fill="#f1f5f9"/>
+          <!-- Yan Dikiz Aynası -->
+          <path d="M167,35 L176,33 Q179,33 179,37 L169,39 Z" fill="#b91c1c"/>
+
+          <!-- Ön ve Arka Yan Camlar + Krom Çerçeve -->
+          <path d="M86,19 L116,19 L116,36 L63,36 Z" fill="url(#camGerçekArac)" stroke="#cbd5e1" stroke-width="1"/>
+          <path d="M121,19 L147,19 Q156,19 162,25 L177,36 L121,36 Z" fill="url(#camGerçekArac)" stroke="#cbd5e1" stroke-width="1"/>
+          <!-- Cam Işık Yansıması -->
+          <polygon points="84,20 92,20 81,35 73,35" fill="#ffffff" opacity="0.32"/>
+          <polygon points="130,20 138,20 128,35 120,35" fill="#ffffff" opacity="0.28"/>
+
+          <!-- LED Ön Far ve Arka Stop -->
+          <path d="M227,45 L245,48 Q248,51 246,56 L226,54 Z" fill="#fef9c3"/>
+          <line x1="229" y1="52" x2="245" y2="54" stroke="#ffffff" stroke-width="1.5"/>
+          <path d="M17,45 L26,46 L26,55 L17,54 Z" fill="#f87171"/>
+
+          <!-- Ön Izgara & Egzoz -->
+          <rect x="234" y="62" width="14" height="8" rx="2.5" fill="#18181b"/>
+          <rect x="17" y="64" width="12" height="6" rx="2" fill="#27272a"/>
+          <ellipse cx="21" cy="68" rx="3" ry="1.8" fill="#94a3b8"/>
+
+          <!-- Çamurluk Davlumbaz Boşlukları -->
+          <path d="M43,75 A22,22 0 0,1 87,75 Z" fill="#06090f"/>
+          <path d="M172,75 A22,22 0 0,1 216,75 Z" fill="#06090f"/>
+
+          <!-- Ön ve Arka Jant + Fren Diski & Kaliper -->
+          <g class="jant">
+            <circle cx="65" cy="75" r="19" fill="url(#lastikGradyan)"/>
+            <circle cx="65" cy="75" r="12.5" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.6"/>
+            <!-- Fren Diski & Kırmızı Kaliper -->
+            <circle cx="65" cy="75" r="9.5" fill="#64748b" opacity="0.5"/>
+            <path d="M69,67 A9,9 0 0,1 73,73" stroke="#ef4444" stroke-width="3" fill="none"/>
+            <!-- 5 Kollu Alaşım Jant -->
+            <line x1="65" y1="63" x2="65" y2="87" stroke="#f8fafc" stroke-width="2.1"/>
+            <line x1="54" y1="69" x2="76" y2="81" stroke="#f8fafc" stroke-width="2.1"/>
+            <line x1="76" y1="69" x2="54" y2="81" stroke="#f8fafc" stroke-width="2.1"/>
+            <circle cx="65" cy="75" r="3.6" fill="#0f172a" stroke="#cbd5e1" stroke-width="1"/>
+          </g>
+
+          <g class="jant">
+            <circle cx="194" cy="75" r="19" fill="url(#lastikGradyan)"/>
+            <circle cx="194" cy="75" r="12.5" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.6"/>
+            <circle cx="194" cy="75" r="9.5" fill="#64748b" opacity="0.5"/>
+            <path d="M198,67 A9,9 0 0,1 202,73" stroke="#ef4444" stroke-width="3" fill="none"/>
+            <line x1="194" y1="63" x2="194" y2="87" stroke="#f8fafc" stroke-width="2.1"/>
+            <line x1="183" y1="69" x2="205" y2="81" stroke="#f8fafc" stroke-width="2.1"/>
+            <line x1="205" y1="69" x2="183" y2="81" stroke="#f8fafc" stroke-width="2.1"/>
+            <circle cx="194" cy="75" r="3.6" fill="#0f172a" stroke="#cbd5e1" stroke-width="1"/>
+          </g>
+        </svg>
+      </div>
     </div>
-    <div class="yol"><div class="serit"></div></div>
+
+    <div class="yol-alani">
+      <div class="kaldirim-ust"></div>
+      <div class="yol-zemin">
+        <div class="serit"></div>
+        <div class="yol-kenar-cizgi"></div>
+      </div>
+    </div>
   </div>
+
+  <!-- 3 ADIMLI SÜREÇ ŞERİDİ -->
+  <section class="bolum" id="surec">
+    <h2 class="baslik">3 Adımda Hızlı Poliçe Süreci</h2>
+    <div class="surec-grid">
+      <div class="adim-kart">
+        <span class="adim-no">ADIM 1</span>
+        <h3>Bilgilerinizi Girin</h3>
+        <p>Sigorta türünü seçip plaka, T.C. veya adres bilginizi ve telefon numaranızı yazın.</p>
+      </div>
+      <div class="adim-kart">
+        <span class="adim-no">ADIM 2</span>
+        <h3>20+ Şirketi Karşılaştırın</h3>
+        <p>Uzman ekibimiz anlaşmalı şirketlerden teminat ve fiyat açısından en uygun seçenekleri hazırlasın.</p>
+      </div>
+      <div class="adim-kart">
+        <span class="adim-no">ADIM 3</span>
+        <h3>Poliçenizi Anında Alın</h3>
+        <p>Onayınızın ardından poliçeniz dakikalar içinde düzenlenip WhatsApp veya e-posta ile iletilsin.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- İSTATİSTİKLER -->
   <section class="bolum">
     <div class="istatistik-grid">
@@ -244,7 +629,7 @@
   <!-- SAĞ ALT SABİT BUTONLAR -->
   <div class="sabit-butonlar">
     <a href="tel:+905056925269" class="sabit-btn ara-sabit">📞 Hemen Ara</a>
-    <a href="#" onclick="direktWp(event)" class="sabit-btn wp-sabit">💬 WhatsApp Destek</a>
+    <a href="https://api.whatsapp.com/send?phone=905056925269&text=Merhaba%20Ela%20Sigorta%2C%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="sabit-btn wp-sabit">💬 WhatsApp Destek</a>
   </div>
 
   <!-- TEKLİF ONAY MODALI -->
@@ -252,8 +637,9 @@
     <div class="modal-ic">
       <h2 style="color:#2ec4b6;">Ela Sigorta Teklifiniz</h2>
       <div id="mBaslik" style="margin:8px 0;font-weight:bold;"></div>
-      <p id="mDetay" style="font-size:13px;"></p>
-      <button onclick="document.getElementById('modal').style.display='none'">Kapat</button>
+      <p id="mDetay" style="font-size:13px;line-height:1.5;"></p>
+      <a id="mWpLink" href="#" target="_blank" rel="noopener noreferrer" class="wp-gonder-btn" onclick="kapatTeklifModal()">💬 WhatsApp'a Git</a>
+      <button class="kapat-btn" onclick="kapatTeklifModal()">Kapat</button>
     </div>
   </div>
 
@@ -282,6 +668,16 @@
       yAlani.appendChild(y);
     }
 
+    let kalkanZamanlayici;
+    function kalkanOneCikar() {
+      const kutu = document.getElementById('arabaKutu');
+      kutu.classList.add('kalkan-aktif');
+      clearTimeout(kalkanZamanlayici);
+      kalkanZamanlayici = setTimeout(() => {
+        kutu.classList.remove('kalkan-aktif');
+      }, 2400);
+    }
+
     function tema() {
       document.body.classList.toggle('acik');
       document.getElementById('tBtn').innerHTML = document.body.classList.contains('acik') ? '🌙 Karanlık Mod' : '☀️ Açık Mod';
@@ -295,6 +691,10 @@
     function telFormat(el) {
       let s = el.value.replace(/\D/g, '');
       if (s.length > 0 && s[0] === '5') s = '0' + s;
+      s = s.slice(0, 11);
+      if (s.length > 4 && s.length <= 7) s = s.slice(0, 4) + ' ' + s.slice(4);
+      else if (s.length > 7 && s.length <= 9) s = s.slice(0, 4) + ' ' + s.slice(4, 7) + ' ' + s.slice(7);
+      else if (s.length > 9) s = s.slice(0, 4) + ' ' + s.slice(4, 7) + ' ' + s.slice(7, 9) + ' ' + s.slice(9);
       el.value = s;
     }
 
@@ -305,30 +705,28 @@
       btn.querySelector('span').innerText = acikMi ? '+' : '-';
     }
 
-    function direktWp(e) {
-      e.preventDefault();
-      const adres = "https://" + "api.whatsapp" + ".com/send?phone=905056925269&text=" + encodeURIComponent("Merhaba Ela Sigorta, bilgi almak istiyorum.");
-      window.open(adres, "_blank");
+    function kapatTeklifModal() {
+      document.getElementById('modal').style.display = 'none';
     }
 
     function hesapla(e) {
       e.preventDefault();
       const t = document.getElementById('tur').value;
-      const b = document.getElementById('bilgi').value.toUpperCase();
-      const tel = document.getElementById('tel').value;
+      const b = document.getElementById('bilgi').value.trim().toUpperCase();
+      const telRaw = document.getElementById('tel').value.replace(/\D/g, '');
 
-      if (!/^05[0-9]{9}$/.test(tel)) {
+      if (!/^05[0-9]{9}$/.test(telRaw)) {
         alert("Lütfen 05XX XXX XX XX formatında 11 haneli numara giriniz.");
         return;
       }
 
-      document.getElementById('mBaslik').innerText = t + " (" + b + ")";
-      document.getElementById('mDetay').innerText = tel + " numaralı telefonunuz için WhatsApp yönlendirmesi başlatıldı.";
-      document.getElementById('modal').style.display = 'flex';
+      const msg = "Merhaba Ela Sigorta, " + t + " için teklif almak istiyorum. Bilgi: " + b + " - Tel: " + telRaw;
+      const adres = "https://api.whatsapp.com/send?phone=905056925269&text=" + encodeURIComponent(msg);
 
-      const msg = "Merhaba Ela Sigorta, " + t + " için teklif almak istiyorum. Bilgi: " + b + " - Tel: " + tel;
-      const adres = "https://" + "api.whatsapp" + ".com/send?phone=905056925269&text=" + encodeURIComponent(msg);
-      window.open(adres, "_blank");
+      document.getElementById('mBaslik').innerText = t + " (" + b + ")";
+      document.getElementById('mDetay').innerText = telRaw + " numarası için teklif talebiniz hazırlandı. Bildirimi gördükten sonra WhatsApp'a Git butonuna basabilirsiniz.";
+      document.getElementById('mWpLink').href = adres;
+      document.getElementById('modal').style.display = 'flex';
     }
   </script>
 </body>
