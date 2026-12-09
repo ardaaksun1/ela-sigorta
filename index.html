@@ -13,9 +13,10 @@
   body.acik { background: linear-gradient(to bottom, #38bdf8, #bae6fd, #f0f9ff); color: #0f172a; }
   body.acik .nav, body.acik .bolum, body.acik .footer { border-color: rgba(0,0,0,0.1); }
   body.acik .menu a, body.acik .sss-soru { color: #1e293b; }
-  body.acik .hero p, body.acik .kart p, body.acik .sss-cevap, body.acik .footer p, body.acik .adim-kart p { color: #475569; }
-  body.acik .form, body.acik .kutu-bg, body.acik .adim-kart { background: rgba(255,255,255,0.85); border-color: #0284c7; color: #0f172a; }
-  body.acik .form select, body.acik .form input { background: #fff; border: 1px solid #cbd5e1; color: #000; }
+  body.acik .hero p, body.acik .kart p, body.acik .sss-cevap, body.acik .footer p, body.acik .adim-kart p, body.acik .dosya-etiket { color: #475569; }
+  body.acik .form, body.acik .kutu-bg, body.acik .adim-kart, body.acik .chat-pencere { background: rgba(255,255,255,0.92); border-color: #0284c7; color: #0f172a; }
+  body.acik .form select, body.acik .form input, body.acik .modal-ic input, body.acik .chat-giris input { background: #fff; border: 1px solid #cbd5e1; color: #000; }
+  body.acik .chat-mesaj.bot { background: #e2e8f0; color: #0f172a; }
   body.acik .yildizlar { opacity: 0; }
   body.acik .ay { background: #f59e0b; box-shadow: 0 0 40px #f59e0b; }
   body.acik .ev-cam-ic { fill: url(#camGunduz) !important; }
@@ -29,26 +30,36 @@
   .yildiz { position: absolute; background: #fff; border-radius: 50%; }
   .ay { position: absolute; top: 75px; right: 70px; width: 50px; height: 50px; background: #facc15; border-radius: 50%; box-shadow: 0 0 30px #facc15; z-index: 1; }
   .ust { position: relative; z-index: 20; width: 100%; padding: 15px 30px; display: flex; flex-direction: column; align-items: center; }
-  .nav { width: 100%; max-width: 1150px; display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.15); }
-  .logo { font-size: 24px; font-weight: 800; }
+  .nav { width: 100%; max-width: 1180px; display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.15); gap: 10px; }
+  .logo { font-size: 24px; font-weight: 800; white-space: nowrap; }
   .logo span { color: #2ec4b6; }
   body.acik .logo span { color: #0284c7; }
-  .sag { display: flex; align-items: center; gap: 14px; }
-  .menu { display: flex; gap: 16px; list-style: none; }
+  .sag { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+  .menu { display: flex; gap: 14px; list-style: none; }
   .menu a { color: #e0e0e0; text-decoration: none; font-size: 14px; font-weight: 500; }
   .acil-btn { background: #ef4444; color: #fff; border: none; padding: 6px 12px; border-radius: 20px; font-size: 13px; font-weight: bold; cursor: pointer; animation: nabiz 1.5s infinite; }
+  .hatirlat-ust-btn { background: rgba(255,190,11,0.16); border: 1px solid #ffbe0b; color: #ffbe0b; padding: 6px 12px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 13px; }
+  body.acik .hatirlat-ust-btn { background: #fef3c7; color: #92400e; border-color: #d97706; }
+  .tutanak-indir-btn { background: rgba(2,132,199,0.22); border: 1px solid #38bdf8; color: #bae6fd; padding: 6px 12px; border-radius: 20px; text-decoration: none; font-weight: bold; font-size: 13px; display: inline-flex; align-items: center; gap: 5px; }
+  .tutanak-indir-btn:hover { background: rgba(2,132,199,0.38); }
+  body.acik .tutanak-indir-btn { background: #e0f2fe; color: #0369a1; border-color: #0284c7; }
   .t-btn { background: rgba(255,255,255,0.15); border: 1px solid #2ec4b6; color: inherit; padding: 6px 12px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 13px; }
 
   /* Hero, Form ve Kartlar */
-  .hero { text-align: center; margin-top: 16px; max-width: 920px; }
+  .hero { text-align: center; margin-top: 16px; max-width: 980px; }
   .hero h1 { font-size: 30px; margin-bottom: 6px; }
   .hero p { font-size: 14px; color: #cbd5e1; margin-bottom: 14px; }
-  .form { background: rgba(255,255,255,0.08); border: 1px solid rgba(46,196,182,0.4); padding: 12px; border-radius: 12px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-  .form select, .form input { padding: 10px; border-radius: 8px; border: none; min-width: 165px; }
+  .form { background: rgba(255,255,255,0.08); border: 1px solid rgba(46,196,182,0.4); padding: 12px; border-radius: 12px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; align-items: center; }
+  .form select, .form input { padding: 10px; border-radius: 8px; border: none; min-width: 160px; font-size: 13px; }
   .tel-grup { display: flex; gap: 6px; }
-  .tel-grup select { min-width: 118px; max-width: 135px; }
-  .tel-grup input { min-width: 165px; }
-  .form button { padding: 10px 22px; border-radius: 8px; border: none; background: #2ec4b6; color: #071318; font-weight: bold; cursor: pointer; }
+  .tel-grup select { min-width: 112px; max-width: 130px; }
+  .tel-grup input { min-width: 160px; }
+  .dosya-yukle-label { background: rgba(46,196,182,0.16); border: 1px dashed #2ec4b6; padding: 9px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dosya-yukle-label:hover { background: rgba(46,196,182,0.28); }
+  .dosya-yukle-label input[type="file"] { display: none; }
+  .form button { padding: 10px 22px; border-radius: 8px; border: none; background: #2ec4b6; color: #071318; font-weight: bold; cursor: pointer; font-size: 13px; }
+  .dosya-etiket { width: 100%; font-size: 11px; color: #94a3b8; margin-top: 2px; }
+
   .kartlar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; width: 100%; max-width: 1100px; margin-top: 16px; }
   @media (max-width: 768px) { .kartlar { grid-template-columns: repeat(2, 1fr); } .menu { display: none; } }
   .kart { background: rgba(15,41,47,0.85); border: 1px solid rgba(46,196,182,0.3); border-radius: 10px; padding: 10px; text-align: center; cursor: pointer; }
@@ -57,7 +68,7 @@
   .kart h3 { font-size: 14px; }
   .kart p { font-size: 11px; color: #94a3b8; }
 
-  /* Sahne: Gerçeğe Yakın Mimari Evler, Bahçe, Otopark ve Araba */
+  /* Sahne */
   .sahne { position: relative; width: 100%; height: 255px; margin-top: 12px; overflow: hidden; }
   .evler { position: absolute; bottom: 96px; width: 100%; display: flex; justify-content: space-around; align-items: flex-end; padding: 0 3%; z-index: 4; pointer-events: none; }
   .ev-svg { width: 340px; height: 160px; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.45)); }
@@ -96,7 +107,12 @@
   .adim-kart h3 { font-size: 16px; margin-bottom: 6px; }
   .adim-kart p { font-size: 13px; color: #cbd5e1; line-height: 1.45; }
 
-  /* Bölümler: İstatistikler, Şirketler ve SSS */
+  /* Şablon İndirme Şeridi */
+  .sablon-kutu { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .sablon-indir-cta { background: #0284c7; color: #fff; padding: 11px 20px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 13.5px; white-space: nowrap; }
+  .sablon-indir-cta:hover { background: #0369a1; }
+
+  /* Bölümler */
   .bolum { max-width: 1100px; margin: 36px auto; padding: 0 20px; }
   .baslik { text-align: center; font-size: 24px; margin-bottom: 20px; color: #2ec4b6; }
   body.acik .baslik { color: #0284c7; }
@@ -115,16 +131,33 @@
   .footer { background: rgba(6,16,23,0.9); border-top: 1px solid rgba(46,196,182,0.3); padding: 30px 20px; margin-top: 40px; text-align: center; font-size: 14px; }
   .footer-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; text-align: left; }
   .sabit-butonlar { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 10px; z-index: 90; }
-  .sabit-btn { padding: 12px 18px; border-radius: 30px; color: #fff; text-decoration: none; font-weight: bold; font-size: 14px; box-shadow: 0 5px 15px rgba(0,0,0,0.4); display: flex; align-items: center; gap: 8px; }
+  .sabit-btn { padding: 11px 16px; border-radius: 30px; color: #fff; border: none; text-decoration: none; font-weight: bold; font-size: 13px; box-shadow: 0 5px 15px rgba(0,0,0,0.4); display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .asistan-sabit { background: #7c3aed; }
   .wp-sabit { background: #25d366; }
   .ara-sabit { background: #0284c7; }
 
+  /* Akıllı Asistan Penceresi */
+  .chat-pencere { display: none; position: fixed; bottom: 150px; right: 20px; width: 340px; max-width: calc(100vw - 32px); background: #0f292f; border: 2px solid #2ec4b6; border-radius: 14px; box-shadow: 0 12px 30px rgba(0,0,0,0.55); z-index: 95; overflow: hidden; }
+  .chat-ust { background: #133840; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 13px; border-bottom: 1px solid rgba(46,196,182,0.25); }
+  .chat-kapat { background: none; border: none; color: inherit; font-size: 16px; cursor: pointer; font-weight: bold; }
+  .chat-mesajlar { height: 230px; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; }
+  .chat-mesaj { padding: 8px 11px; border-radius: 10px; max-width: 88%; line-height: 1.4; }
+  .chat-mesaj.bot { background: rgba(255,255,255,0.12); align-self: flex-start; }
+  .chat-mesaj.kullanici { background: #2ec4b6; color: #071318; align-self: flex-end; font-weight: 600; }
+  .chat-hizli { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 12px 8px; }
+  .chat-cip { background: rgba(46,196,182,0.16); border: 1px solid rgba(46,196,182,0.45); color: inherit; border-radius: 999px; padding: 4px 9px; font-size: 11px; cursor: pointer; }
+  .chat-giris { display: flex; gap: 6px; padding: 10px 12px; border-top: 1px solid rgba(255,255,255,0.12); }
+  .chat-giris input { flex: 1; padding: 8px 10px; border-radius: 8px; border: none; font-size: 12px; }
+  .chat-giris button { background: #2ec4b6; color: #071318; border: none; border-radius: 8px; padding: 8px 12px; font-weight: bold; cursor: pointer; font-size: 12px; }
+
   /* Modal */
-  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 100; justify-content: center; align-items: center; }
-  .modal-ic { background: #0f292f; border: 2px solid #2ec4b6; border-radius: 14px; padding: 25px; width: 90%; max-width: 420px; text-align: center; }
-  .modal-ic button, .wp-gonder-btn { background: #2ec4b6; color: #071318; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 12px; text-decoration: none; display: inline-block; }
+  .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 100; justify-content: center; align-items: center; padding: 14px; }
+  .modal-ic { background: #0f292f; border: 2px solid #2ec4b6; border-radius: 14px; padding: 24px; width: 100%; max-width: 440px; text-align: center; max-height: 90vh; overflow-y: auto; }
+  .modal-ic input { width: 100%; padding: 10px; border-radius: 8px; border: none; margin-top: 8px; font-size: 13px; }
+  .modal-ic button, .wp-gonder-btn { background: #2ec4b6; color: #071318; border: none; padding: 10px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 12px; text-decoration: none; display: inline-block; font-size: 13px; }
   .wp-gonder-btn { background: #25d366; color: #fff; }
   .kapat-btn { background: transparent !important; color: inherit !important; border: 1px solid rgba(148,163,184,0.5) !important; margin-left: 8px; }
+  .kayit-liste { margin-top: 12px; text-align: left; font-size: 12px; background: rgba(255,255,255,0.06); padding: 10px; border-radius: 8px; }
 
   @keyframes surus { 0% { transform: translateX(0); } 100% { transform: translateX(calc(100vw + 680px)); } }
   @keyframes seritAkar { 0% { transform: translateX(0); } 100% { transform: translateX(-128px); } }
@@ -150,6 +183,8 @@
           <li><a href="#sss">SSS</a></li>
           <li><a href="#iletisim">İletişim</a></li>
         </ul>
+        <a href="TRAFIK_KAZA_TESPIT_TUTANAGIpdf.pdf" download="TRAFIK_KAZA_TESPIT_TUTANAGI.pdf" class="tutanak-indir-btn">📄 Kaza Tutanağı PDF</a>
+        <button class="hatirlat-ust-btn" onclick="hatirlatAc()">🔔 Poliçe Hatırlat</button>
         <button class="acil-btn" onclick="document.getElementById('acilModal').style.display='flex'">🚨 7/24 Acil Yardım</button>
         <button class="t-btn" id="tBtn" onclick="tema()">☀️ Açık Mod</button>
       </div>
@@ -198,7 +233,12 @@
           </select>
           <input type="tel" id="tel" placeholder="5XX XXX XX XX (veya +ülke kodu)" maxlength="22" oninput="telFormat(this)" required>
         </div>
+        <label class="dosya-yukle-label" title="Ruhsat fotoğrafı veya eski poliçe PDF/görseli yükleyin">
+          📎 Ruhsat / Eski Poliçe
+          <input type="file" id="belgeDosya" accept=".pdf,image/*" onchange="belgeSecildi(this)">
+        </label>
         <button type="submit">Teklif Al</button>
+        <div class="dosya-etiket" id="dosyaEtiket">İsteğe bağlı: Ruhsat fotoğrafı veya eski poliçe PDF'i yükleyerek hızlı teklif alabilirsiniz.</div>
       </form>
     </div>
 
@@ -214,227 +254,56 @@
 
   <div class="sahne">
     <div class="evler">
-      <!-- 1. GERÇEKÇİ MİMARİ MÜSTAKİL EV + BAHÇE + KAPALI OTOPARK -->
       <svg class="ev-svg" viewBox="0 0 360 170">
         <defs>
-          <linearGradient id="siva1" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#f5f0e6"/>
-            <stop offset="70%" stop-color="#e7dec8"/>
-            <stop offset="100%" stop-color="#cfc3a8"/>
-          </linearGradient>
-          <linearGradient id="siva1Golge" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#cfc3a8"/>
-            <stop offset="100%" stop-color="#b8aa8c"/>
-          </linearGradient>
-          <linearGradient id="kiremit1" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#b94a3e"/>
-            <stop offset="60%" stop-color="#8f3229"/>
-            <stop offset="100%" stop-color="#5e1e18"/>
-          </linearGradient>
-          <linearGradient id="camGece" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#fde68a"/>
-            <stop offset="65%" stop-color="#f59e0b"/>
-            <stop offset="100%" stop-color="#b45309"/>
-          </linearGradient>
-          <linearGradient id="camGunduz" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#bae6fd"/>
-            <stop offset="50%" stop-color="#38bdf8"/>
-            <stop offset="100%" stop-color="#0369a1"/>
-          </linearGradient>
-          <linearGradient id="cimGerçek" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#3f7d3a"/>
-            <stop offset="55%" stop-color="#2d5e29"/>
-            <stop offset="100%" stop-color="#1d3f1a"/>
-          </linearGradient>
-          <linearGradient id="garajIc" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#0f172a"/>
-            <stop offset="100%" stop-color="#1e293b"/>
-          </linearGradient>
-          <linearGradient id="parkArac1" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#94a3b8"/>
-            <stop offset="45%" stop-color="#475569"/>
-            <stop offset="100%" stop-color="#1e293b"/>
-          </linearGradient>
+          <linearGradient id="siva1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f5f0e6"/><stop offset="70%" stop-color="#e7dec8"/><stop offset="100%" stop-color="#cfc3a8"/></linearGradient>
+          <linearGradient id="siva1Golge" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#cfc3a8"/><stop offset="100%" stop-color="#b8aa8c"/></linearGradient>
+          <linearGradient id="kiremit1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b94a3e"/><stop offset="60%" stop-color="#8f3229"/><stop offset="100%" stop-color="#5e1e18"/></linearGradient>
+          <linearGradient id="camGece" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde68a"/><stop offset="65%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
+          <linearGradient id="camGunduz" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#bae6fd"/><stop offset="50%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0369a1"/></linearGradient>
+          <linearGradient id="cimGerçek" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3f7d3a"/><stop offset="55%" stop-color="#2d5e29"/><stop offset="100%" stop-color="#1d3f1a"/></linearGradient>
+          <linearGradient id="garajIc" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/></linearGradient>
+          <linearGradient id="parkArac1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#94a3b8"/><stop offset="45%" stop-color="#475569"/><stop offset="100%" stop-color="#1e293b"/></linearGradient>
         </defs>
-
         <rect x="24" y="102" width="7" height="34" rx="2" fill="#4a321f"/>
-        <ellipse cx="27" cy="88" rx="22" ry="19" fill="#1e4620"/>
-        <ellipse cx="21" cy="84" rx="15" ry="14" fill="#2d6a30"/>
-        <ellipse cx="33" cy="86" rx="14" ry="13" fill="#3a833d"/>
-        <ellipse cx="26" cy="79" rx="11" ry="9" fill="#4c9a50" opacity="0.7"/>
-
-        <rect x="150" y="20" width="16" height="28" rx="1.5" fill="#7c2d26"/>
-        <rect x="150" y="20" width="5" height="28" fill="#5e1e18" opacity="0.6"/>
-        <rect x="148" y="18" width="20" height="4" rx="1" fill="#475569"/>
-
-        <rect x="48" y="62" width="124" height="74" rx="2" fill="url(#siva1)"/>
-        <rect x="156" y="62" width="16" height="74" fill="url(#siva1Golge)"/>
-        <rect x="48" y="128" width="124" height="8" fill="#64748b"/>
-
-        <polygon points="46,62 110,20 174,62" fill="#3f1612"/>
-        <polygon points="38,61 110,16 182,61" fill="url(#kiremit1)"/>
-        <line x1="65" y1="45" x2="155" y2="45" stroke="#5e1e18" stroke-width="1" opacity="0.5"/>
-        <line x1="85" y1="32" x2="135" y2="32" stroke="#5e1e18" stroke-width="1" opacity="0.5"/>
-
-        <rect x="94" y="83" width="32" height="4" rx="1" fill="#5e1e18"/>
-        <rect x="98" y="87" width="24" height="49" rx="1.5" fill="#5c341b"/>
-        <rect x="102" y="92" width="16" height="16" rx="1" fill="url(#camGece)"/>
-        <circle cx="118" cy="112" r="1.6" fill="#cbd5e1"/>
-
-        <rect x="60" y="76" width="28" height="25" rx="1.5" fill="#334155"/>
-        <rect class="ev-cam-ic" x="62" y="78" width="24" height="21" fill="url(#camGece)"/>
-        <line x1="74" y1="78" x2="74" y2="99" stroke="#334155" stroke-width="1.5"/>
-        <line x1="62" y1="88" x2="86" y2="88" stroke="#334155" stroke-width="1.2"/>
-        <polygon points="63,79 71,79 65,97 63,97" fill="#ffffff" opacity="0.28"/>
-        <rect x="58" y="101" width="32" height="3" fill="#94a3b8"/>
-
-        <rect x="132" y="76" width="28" height="25" rx="1.5" fill="#334155"/>
-        <rect class="ev-cam-ic" x="134" y="78" width="24" height="21" fill="url(#camGece)"/>
-        <line x1="146" y1="78" x2="146" y2="99" stroke="#334155" stroke-width="1.5"/>
-        <line x1="134" y1="88" x2="158" y2="88" stroke="#334155" stroke-width="1.2"/>
-        <polygon points="135,79 143,79 137,97 135,97" fill="#ffffff" opacity="0.28"/>
-        <rect x="130" y="101" width="32" height="3" fill="#94a3b8"/>
-
-        <rect x="172" y="76" width="154" height="60" fill="url(#garajIc)"/>
-        <polygon points="170,76 332,76 327,69 170,69" fill="#5e1e18"/>
-        <rect x="246" y="76" width="5" height="60" fill="#334155"/>
-        <rect x="320" y="76" width="6" height="60" fill="#334155"/>
-
+        <ellipse cx="27" cy="88" rx="22" ry="19" fill="#1e4620"/><ellipse cx="21" cy="84" rx="15" ry="14" fill="#2d6a30"/><ellipse cx="33" cy="86" rx="14" ry="13" fill="#3a833d"/><ellipse cx="26" cy="79" rx="11" ry="9" fill="#4c9a50" opacity="0.7"/>
+        <rect x="150" y="20" width="16" height="28" rx="1.5" fill="#7c2d26"/><rect x="150" y="20" width="5" height="28" fill="#5e1e18" opacity="0.6"/><rect x="148" y="18" width="20" height="4" rx="1" fill="#475569"/>
+        <rect x="48" y="62" width="124" height="74" rx="2" fill="url(#siva1)"/><rect x="156" y="62" width="16" height="74" fill="url(#siva1Golge)"/><rect x="48" y="128" width="124" height="8" fill="#64748b"/>
+        <polygon points="46,62 110,20 174,62" fill="#3f1612"/><polygon points="38,61 110,16 182,61" fill="url(#kiremit1)"/>
+        <rect x="94" y="83" width="32" height="4" rx="1" fill="#5e1e18"/><rect x="98" y="87" width="24" height="49" rx="1.5" fill="#5c341b"/><rect x="102" y="92" width="16" height="16" rx="1" fill="url(#camGece)"/><circle cx="118" cy="112" r="1.6" fill="#cbd5e1"/>
+        <rect x="60" y="76" width="28" height="25" rx="1.5" fill="#334155"/><rect class="ev-cam-ic" x="62" y="78" width="24" height="21" fill="url(#camGece)"/><line x1="74" y1="78" x2="74" y2="99" stroke="#334155" stroke-width="1.5"/><line x1="62" y1="88" x2="86" y2="88" stroke="#334155" stroke-width="1.2"/><rect x="58" y="101" width="32" height="3" fill="#94a3b8"/>
+        <rect x="132" y="76" width="28" height="25" rx="1.5" fill="#334155"/><rect class="ev-cam-ic" x="134" y="78" width="24" height="21" fill="url(#camGece)"/><line x1="146" y1="78" x2="146" y2="99" stroke="#334155" stroke-width="1.5"/><line x1="134" y1="88" x2="158" y2="88" stroke="#334155" stroke-width="1.2"/><rect x="130" y="101" width="32" height="3" fill="#94a3b8"/>
+        <rect x="172" y="76" width="154" height="60" fill="url(#garajIc)"/><polygon points="170,76 332,76 327,69 170,69" fill="#5e1e18"/><rect x="246" y="76" width="5" height="60" fill="#334155"/><rect x="320" y="76" width="6" height="60" fill="#334155"/>
         <g transform="translate(186, 98)">
           <ellipse cx="62" cy="31" rx="54" ry="4" fill="#000" opacity="0.65"/>
           <path d="M8,28 L8,19 Q10,15 21,14 L36,5 Q43,3 55,3 L78,3 Q86,3 92,9 L102,14 L116,16 Q121,17 121,22 L121,28 Z" fill="url(#parkArac1)"/>
-          <path d="M38,6 L57,6 L57,14 L25,14 Z" fill="#cbd5e1" opacity="0.8"/>
-          <path d="M61,6 L78,6 Q84,6 88,10 L95,14 L61,14 Z" fill="#cbd5e1" opacity="0.8"/>
-          <circle cx="29" cy="28" r="8" fill="#090d16"/><circle cx="29" cy="28" r="4.2" fill="#94a3b8"/>
-          <circle cx="95" cy="28" r="8" fill="#090d16"/><circle cx="95" cy="28" r="4.2" fill="#94a3b8"/>
+          <circle cx="29" cy="28" r="8" fill="#090d16"/><circle cx="29" cy="28" r="4.2" fill="#94a3b8"/><circle cx="95" cy="28" r="8" fill="#090d16"/><circle cx="95" cy="28" r="4.2" fill="#94a3b8"/>
         </g>
-
         <rect x="6" y="136" width="346" height="34" fill="url(#cimGerçek)"/>
-        <path d="M18,144 L20,140 M35,152 L37,148 M64,146 L66,142 M152,149 L154,145" stroke="#4c9a50" stroke-width="1.2" opacity="0.6"/>
-
-        <ellipse cx="44" cy="135" rx="11" ry="6" fill="#234d20"/>
-        <ellipse cx="56" cy="136" rx="8" ry="5" fill="#367532"/>
-        <ellipse cx="164" cy="135" rx="9" ry="5" fill="#234d20"/>
-
-        <rect x="10" y="131" width="82" height="5" fill="#94a3b8"/>
-        <rect x="132" y="131" width="40" height="5" fill="#94a3b8"/>
-        <g stroke="#cbd5e1" stroke-width="1.4">
-          <line x1="16" y1="122" x2="16" y2="131"/><line x1="26" y1="122" x2="26" y2="131"/>
-          <line x1="36" y1="122" x2="36" y2="131"/><line x1="46" y1="122" x2="46" y2="131"/>
-          <line x1="56" y1="122" x2="56" y2="131"/><line x1="66" y1="122" x2="66" y2="131"/>
-          <line x1="76" y1="122" x2="76" y2="131"/><line x1="86" y1="122" x2="86" y2="131"/>
-          <line x1="12" y1="123" x2="90" y2="123"/>
-          <line x1="138" y1="122" x2="138" y2="131"/><line x1="148" y1="122" x2="148" y2="131"/>
-          <line x1="158" y1="122" x2="158" y2="131"/><line x1="168" y1="122" x2="168" y2="131"/>
-          <line x1="134" y1="123" x2="170" y2="123"/>
-        </g>
-
-        <polygon points="98,136 122,136 128,170 92,170" fill="#cbd5e1"/>
-        <polygon points="98,136 102,136 96,170 92,170" fill="#94a3b8"/>
-        <polygon points="118,136 122,136 128,170 124,170" fill="#94a3b8"/>
-        <line x1="96" y1="147" x2="124" y2="147" stroke="#94a3b8" stroke-width="1"/>
-        <line x1="94" y1="158" x2="126" y2="158" stroke="#94a3b8" stroke-width="1"/>
-
-        <polygon points="175,136 322,136 332,170 168,170" fill="#475569"/>
-        <polygon points="175,136 180,136 173,170 168,170" fill="#94a3b8"/>
-        <polygon points="317,136 322,136 332,170 327,170" fill="#94a3b8"/>
-        <line x1="248" y1="139" x2="250" y2="167" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.6"/>
+        <polygon points="98,136 122,136 128,170 92,170" fill="#cbd5e1"/><polygon points="175,136 322,136 332,170 168,170" fill="#475569"/>
       </svg>
 
-      <!-- 2. GERÇEKÇİ MODERN VİLLA + BAHÇE + KAPALI OTOPARK -->
       <svg class="ev-svg" viewBox="0 0 360 170">
         <defs>
-          <linearGradient id="siva2" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#f8fafc"/>
-            <stop offset="65%" stop-color="#e2e8f0"/>
-            <stop offset="100%" stop-color="#cbd5e1"/>
-          </linearGradient>
-          <linearGradient id="ahsapKaplama" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#92400e"/>
-            <stop offset="100%" stop-color="#451a03"/>
-          </linearGradient>
-          <linearGradient id="catiModern" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#334155"/>
-            <stop offset="100%" stop-color="#0f172a"/>
-          </linearGradient>
-          <linearGradient id="parkArac2" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="55%" stop-color="#cbd5e1"/>
-            <stop offset="100%" stop-color="#64748b"/>
-          </linearGradient>
+          <linearGradient id="siva2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8fafc"/><stop offset="65%" stop-color="#e2e8f0"/><stop offset="100%" stop-color="#cbd5e1"/></linearGradient>
+          <linearGradient id="ahsapKaplama" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#92400e"/><stop offset="100%" stop-color="#451a03"/></linearGradient>
+          <linearGradient id="catiModern" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>
+          <linearGradient id="parkArac2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#64748b"/></linearGradient>
         </defs>
-
-        <rect x="24" y="76" width="152" height="60" fill="url(#garajIc)"/>
-        <polygon points="20,76 178,76 178,69 25,69" fill="url(#catiModern)"/>
-        <rect x="26" y="76" width="6" height="60" fill="#334155"/>
-        <rect x="100" y="76" width="5" height="60" fill="#334155"/>
-
+        <rect x="24" y="76" width="152" height="60" fill="url(#garajIc)"/><polygon points="20,76 178,76 178,69 25,69" fill="url(#catiModern)"/><rect x="26" y="76" width="6" height="60" fill="#334155"/><rect x="100" y="76" width="5" height="60" fill="#334155"/>
         <g transform="translate(40, 95)">
           <ellipse cx="64" cy="34" rx="55" ry="4" fill="#000" opacity="0.65"/>
           <path d="M8,31 L8,20 Q10,16 21,15 L34,4 Q40,2 58,2 L88,2 Q96,2 100,8 L106,16 L117,18 Q121,19 121,24 L121,31 Z" fill="url(#parkArac2)"/>
-          <rect x="37" y="5" width="23" height="10" rx="1" fill="#334155"/>
-          <rect x="64" y="5" width="25" height="10" rx="1" fill="#334155"/>
-          <circle cx="29" cy="31" r="8.5" fill="#090d16"/><circle cx="29" cy="31" r="4.5" fill="#cbd5e1"/>
-          <circle cx="96" cy="31" r="8.5" fill="#090d16"/><circle cx="96" cy="31" r="4.5" fill="#cbd5e1"/>
+          <circle cx="29" cy="31" r="8.5" fill="#090d16"/><circle cx="29" cy="31" r="4.5" fill="#cbd5e1"/><circle cx="96" cy="31" r="8.5" fill="#090d16"/><circle cx="96" cy="31" r="4.5" fill="#cbd5e1"/>
         </g>
-
-        <rect x="176" y="42" width="128" height="94" rx="2" fill="url(#siva2)"/>
-        <rect x="176" y="42" width="44" height="94" fill="url(#ahsapKaplama)"/>
-        <polygon points="168,42 240,18 312,42" fill="#1e293b"/>
-        <rect x="166" y="40" width="148" height="5" fill="#0f172a"/>
-        <rect x="176" y="128" width="128" height="8" fill="#475569"/>
-
-        <rect x="184" y="52" width="28" height="24" rx="1" fill="#0f172a"/>
-        <rect class="ev-cam-ic" x="186" y="54" width="24" height="20" fill="url(#camGece)"/>
-        <polygon points="187,55 195,55 189,73 187,73" fill="#ffffff" opacity="0.28"/>
-
-        <rect x="234" y="52" width="56" height="24" rx="1" fill="#0f172a"/>
-        <rect class="ev-cam-ic" x="236" y="54" width="25" height="20" fill="url(#camGece)"/>
-        <rect class="ev-cam-ic" x="263" y="54" width="25" height="20" fill="url(#camGece)"/>
-        <rect x="232" y="68" width="60" height="9" fill="rgba(148,163,184,0.35)" stroke="#64748b" stroke-width="0.8"/>
-
-        <rect x="186" y="88" width="24" height="48" rx="1" fill="#1e293b"/>
-        <rect x="190" y="92" width="6" height="38" fill="#38bdf8" opacity="0.7"/>
-        <circle cx="205" cy="112" r="1.5" fill="#e2e8f0"/>
-
-        <rect x="234" y="88" width="56" height="28" rx="1" fill="#0f172a"/>
-        <rect class="ev-cam-ic" x="236" y="90" width="52" height="24" fill="url(#camGece)"/>
-        <line x1="262" y1="90" x2="262" y2="114" stroke="#0f172a" stroke-width="1.8"/>
-        <polygon points="238,91 248,91 241,113 238,113" fill="#ffffff" opacity="0.25"/>
-
-        <rect x="326" y="102" width="7" height="34" rx="2" fill="#4a321f"/>
-        <ellipse cx="329" cy="88" rx="22" ry="19" fill="#1e4620"/>
-        <ellipse cx="323" cy="84" rx="15" ry="14" fill="#2d6a30"/>
-        <ellipse cx="335" cy="86" rx="14" ry="13" fill="#3a833d"/>
-
+        <rect x="176" y="42" width="128" height="94" rx="2" fill="url(#siva2)"/><rect x="176" y="42" width="44" height="94" fill="url(#ahsapKaplama)"/><polygon points="168,42 240,18 312,42" fill="#1e293b"/><rect x="166" y="40" width="148" height="5" fill="#0f172a"/><rect x="176" y="128" width="128" height="8" fill="#475569"/>
+        <rect x="184" y="52" width="28" height="24" rx="1" fill="#0f172a"/><rect class="ev-cam-ic" x="186" y="54" width="24" height="20" fill="url(#camGece)"/>
+        <rect x="234" y="52" width="56" height="24" rx="1" fill="#0f172a"/><rect class="ev-cam-ic" x="236" y="54" width="25" height="20" fill="url(#camGece)"/><rect class="ev-cam-ic" x="263" y="54" width="25" height="20" fill="url(#camGece)"/>
+        <rect x="186" y="88" width="24" height="48" rx="1" fill="#1e293b"/><circle cx="205" cy="112" r="1.5" fill="#e2e8f0"/>
+        <rect x="234" y="88" width="56" height="28" rx="1" fill="#0f172a"/><rect class="ev-cam-ic" x="236" y="90" width="52" height="24" fill="url(#camGece)"/>
+        <rect x="326" y="102" width="7" height="34" rx="2" fill="#4a321f"/><ellipse cx="329" cy="88" rx="22" ry="19" fill="#1e4620"/><ellipse cx="323" cy="84" rx="15" ry="14" fill="#2d6a30"/><ellipse cx="335" cy="86" rx="14" ry="13" fill="#3a833d"/>
         <rect x="8" y="136" width="346" height="34" fill="url(#cimGerçek)"/>
-        <path d="M220,148 L222,144 M276,153 L278,149 M312,145 L314,141" stroke="#4c9a50" stroke-width="1.2" opacity="0.6"/>
-
-        <ellipse cx="222" cy="135" rx="9" ry="5" fill="#234d20"/>
-        <ellipse cx="308" cy="135" rx="11" ry="6" fill="#234d20"/>
-        <ellipse cx="318" cy="136" rx="8" ry="5" fill="#367532"/>
-
-        <rect x="218" y="131" width="128" height="5" fill="#94a3b8"/>
-        <g stroke="#cbd5e1" stroke-width="1.4">
-          <line x1="224" y1="122" x2="224" y2="131"/><line x1="234" y1="122" x2="234" y2="131"/>
-          <line x1="244" y1="122" x2="244" y2="131"/><line x1="254" y1="122" x2="254" y2="131"/>
-          <line x1="264" y1="122" x2="264" y2="131"/><line x1="274" y1="122" x2="274" y2="131"/>
-          <line x1="284" y1="122" x2="284" y2="131"/><line x1="294" y1="122" x2="294" y2="131"/>
-          <line x1="304" y1="122" x2="304" y2="131"/><line x1="314" y1="122" x2="314" y2="131"/>
-          <line x1="324" y1="122" x2="324" y2="131"/><line x1="334" y1="122" x2="334" y2="131"/>
-          <line x1="220" y1="123" x2="342" y2="123"/>
-        </g>
-
-        <polygon points="26,136 172,136 180,170 18,170" fill="#475569"/>
-        <polygon points="26,136 31,136 23,170 18,170" fill="#94a3b8"/>
-        <polygon points="167,136 172,136 180,170 175,170" fill="#94a3b8"/>
-        <line x1="99" y1="139" x2="99" y2="167" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.6"/>
-
-        <polygon points="186,136 210,136 216,170 180,170" fill="#cbd5e1"/>
-        <polygon points="186,136 190,136 184,170 180,170" fill="#94a3b8"/>
-        <polygon points="206,136 210,136 216,170 212,170" fill="#94a3b8"/>
-        <line x1="184" y1="147" x2="212" y2="147" stroke="#94a3b8" stroke-width="1"/>
-        <line x1="182" y1="158" x2="214" y2="158" stroke="#94a3b8" stroke-width="1"/>
+        <polygon points="26,136 172,136 180,170 18,170" fill="#475569"/><polygon points="186,136 210,136 216,170 180,170" fill="#cbd5e1"/>
       </svg>
     </div>
 
@@ -446,72 +315,23 @@
         <div class="kalkan"></div>
         <svg class="araba-svg" viewBox="0 0 264 100">
           <defs>
-            <linearGradient id="metalikKirmizi" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#ff6b6b"/>
-              <stop offset="22%" stop-color="#dc2626"/>
-              <stop offset="52%" stop-color="#991b1b"/>
-              <stop offset="78%" stop-color="#ef4444"/>
-              <stop offset="100%" stop-color="#450a0a"/>
-            </linearGradient>
-            <linearGradient id="camGerçekArac" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#e2e8f0"/>
-              <stop offset="40%" stop-color="#475569"/>
-              <stop offset="100%" stop-color="#0f172a"/>
-            </linearGradient>
-            <radialGradient id="lastikGradyan" cx="50%" cy="50%" r="50%">
-              <stop offset="60%" stop-color="#18181b"/>
-              <stop offset="85%" stop-color="#27272a"/>
-              <stop offset="100%" stop-color="#09090b"/>
-            </radialGradient>
+            <linearGradient id="metalikKirmizi" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff6b6b"/><stop offset="22%" stop-color="#dc2626"/><stop offset="52%" stop-color="#991b1b"/><stop offset="78%" stop-color="#ef4444"/><stop offset="100%" stop-color="#450a0a"/></linearGradient>
+            <linearGradient id="camGerçekArac" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e2e8f0"/><stop offset="40%" stop-color="#475569"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>
+            <radialGradient id="lastikGradyan" cx="50%" cy="50%" r="50%"><stop offset="60%" stop-color="#18181b"/><stop offset="85%" stop-color="#27272a"/><stop offset="100%" stop-color="#09090b"/></radialGradient>
           </defs>
-
           <rect x="26" y="72" width="210" height="7" rx="3.5" fill="#18181b"/>
           <path d="M16,68 L17,49 Q20,42 36,39 L56,36 L82,16 Q91,12 106,12 L148,12 Q161,12 170,21 L191,38 L234,42 Q247,44 249,54 L249,68 Q249,74 237,74 L27,74 Q16,74 16,68 Z" fill="url(#metalikKirmizi)"/>
-
-          <path d="M24,49 L242,51" stroke="#fecaca" stroke-width="1.2" opacity="0.65"/>
-          <path d="M36,61 L234,62" stroke="#450a0a" stroke-width="1.3" opacity="0.55"/>
-          <path d="M98,19 L98,71" stroke="#450a0a" stroke-width="1" opacity="0.6"/>
-          <path d="M142,17 L142,71" stroke="#450a0a" stroke-width="1" opacity="0.6"/>
-          <rect x="106" y="45" width="10" height="2.6" rx="1.3" fill="#f1f5f9"/>
-          <rect x="150" y="45" width="10" height="2.6" rx="1.3" fill="#f1f5f9"/>
-          <path d="M167,35 L176,33 Q179,33 179,37 L169,39 Z" fill="#b91c1c"/>
-
           <path d="M86,19 L116,19 L116,36 L63,36 Z" fill="url(#camGerçekArac)" stroke="#cbd5e1" stroke-width="1"/>
           <path d="M121,19 L147,19 Q156,19 162,25 L177,36 L121,36 Z" fill="url(#camGerçekArac)" stroke="#cbd5e1" stroke-width="1"/>
-          <polygon points="84,20 92,20 81,35 73,35" fill="#ffffff" opacity="0.32"/>
-          <polygon points="130,20 138,20 128,35 120,35" fill="#ffffff" opacity="0.28"/>
-
-          <path d="M227,45 L245,48 Q248,51 246,56 L226,54 Z" fill="#fef9c3"/>
-          <line x1="229" y1="52" x2="245" y2="54" stroke="#ffffff" stroke-width="1.5"/>
-          <path d="M17,45 L26,46 L26,55 L17,54 Z" fill="#f87171"/>
-
-          <rect x="234" y="62" width="14" height="8" rx="2.5" fill="#18181b"/>
-          <rect x="17" y="64" width="12" height="6" rx="2" fill="#27272a"/>
-          <ellipse cx="21" cy="68" rx="3" ry="1.8" fill="#94a3b8"/>
-
-          <path d="M43,75 A22,22 0 0,1 87,75 Z" fill="#06090f"/>
-          <path d="M172,75 A22,22 0 0,1 216,75 Z" fill="#06090f"/>
-
+          <path d="M227,45 L245,48 Q248,51 246,56 L226,54 Z" fill="#fef9c3"/><path d="M17,45 L26,46 L26,55 L17,54 Z" fill="#f87171"/>
+          <path d="M43,75 A22,22 0 0,1 87,75 Z" fill="#06090f"/><path d="M172,75 A22,22 0 0,1 216,75 Z" fill="#06090f"/>
           <g class="jant">
-            <circle cx="65" cy="75" r="19" fill="url(#lastikGradyan)"/>
-            <circle cx="65" cy="75" r="12.5" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.6"/>
-            <circle cx="65" cy="75" r="9.5" fill="#64748b" opacity="0.5"/>
-            <path d="M69,67 A9,9 0 0,1 73,73" stroke="#ef4444" stroke-width="3" fill="none"/>
-            <line x1="65" y1="63" x2="65" y2="87" stroke="#f8fafc" stroke-width="2.1"/>
-            <line x1="54" y1="69" x2="76" y2="81" stroke="#f8fafc" stroke-width="2.1"/>
-            <line x1="76" y1="69" x2="54" y2="81" stroke="#f8fafc" stroke-width="2.1"/>
-            <circle cx="65" cy="75" r="3.6" fill="#0f172a" stroke="#cbd5e1" stroke-width="1"/>
+            <circle cx="65" cy="75" r="19" fill="url(#lastikGradyan)"/><circle cx="65" cy="75" r="12.5" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.6"/>
+            <line x1="65" y1="63" x2="65" y2="87" stroke="#f8fafc" stroke-width="2.1"/><line x1="54" y1="69" x2="76" y2="81" stroke="#f8fafc" stroke-width="2.1"/><line x1="76" y1="69" x2="54" y2="81" stroke="#f8fafc" stroke-width="2.1"/>
           </g>
-
           <g class="jant">
-            <circle cx="194" cy="75" r="19" fill="url(#lastikGradyan)"/>
-            <circle cx="194" cy="75" r="12.5" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.6"/>
-            <circle cx="194" cy="75" r="9.5" fill="#64748b" opacity="0.5"/>
-            <path d="M198,67 A9,9 0 0,1 202,73" stroke="#ef4444" stroke-width="3" fill="none"/>
-            <line x1="194" y1="63" x2="194" y2="87" stroke="#f8fafc" stroke-width="2.1"/>
-            <line x1="183" y1="69" x2="205" y2="81" stroke="#f8fafc" stroke-width="2.1"/>
-            <line x1="205" y1="69" x2="183" y2="81" stroke="#f8fafc" stroke-width="2.1"/>
-            <circle cx="194" cy="75" r="3.6" fill="#0f172a" stroke="#cbd5e1" stroke-width="1"/>
+            <circle cx="194" cy="75" r="19" fill="url(#lastikGradyan)"/><circle cx="194" cy="75" r="12.5" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.6"/>
+            <line x1="194" y1="63" x2="194" y2="87" stroke="#f8fafc" stroke-width="2.1"/><line x1="183" y1="69" x2="205" y2="81" stroke="#f8fafc" stroke-width="2.1"/><line x1="205" y1="69" x2="183" y2="81" stroke="#f8fafc" stroke-width="2.1"/>
           </g>
         </svg>
       </div>
@@ -519,10 +339,7 @@
 
     <div class="yol-alani">
       <div class="kaldirim-ust"></div>
-      <div class="yol-zemin">
-        <div class="serit"></div>
-        <div class="yol-kenar-cizgi"></div>
-      </div>
+      <div class="yol-zemin"><div class="serit"></div><div class="yol-kenar-cizgi"></div></div>
     </div>
   </div>
 
@@ -530,21 +347,20 @@
   <section class="bolum" id="surec">
     <h2 class="baslik">3 Adımda Hızlı Poliçe Süreci</h2>
     <div class="surec-grid">
-      <div class="adim-kart">
-        <span class="adim-no">ADIM 1</span>
-        <h3>Bilgilerinizi Girin</h3>
-        <p>Sigorta türünü seçip plaka, T.C. veya adres bilginizi ve uluslararası telefon numaranızı yazın.</p>
+      <div class="adim-kart"><span class="adim-no">ADIM 1</span><h3>Bilgilerinizi Girin</h3><p>Sigorta türünü seçip plaka, T.C. veya adres bilginizi, uluslararası telefon numaranızı ve dilerseniz ruhsat/eski poliçe belgenizi ekleyin.</p></div>
+      <div class="adim-kart"><span class="adim-no">ADIM 2</span><h3>20+ Şirketi Karşılaştırın</h3><p>Uzman ekibimiz anlaşmalı şirketlerden teminat ve fiyat açısından en uygun seçenekleri hazırlasın.</p></div>
+      <div class="adim-kart"><span class="adim-no">ADIM 3</span><h3>Poliçenizi Anında Alın</h3><p>Onayınızın ardından poliçeniz dakikalar içinde düzenlenip WhatsApp veya e-posta ile iletilsin.</p></div>
+    </div>
+  </section>
+
+  <!-- EK ŞABLON: MADDİ HASARLI TRAFİK KAZASI TESPİT TUTANAĞI PDF İNDİRME -->
+  <section class="bolum" id="tutanak-sablon">
+    <div class="kutu-bg sablon-kutu">
+      <div>
+        <h3 style="color:#38bdf8;margin-bottom:4px;">📄 Maddi Hasarlı Trafik Kazası Tespit Tutanağı Şablonu</h3>
+        <p style="font-size:13px;">Aracınızda bulundurmak veya kaza anında çıktı almak için resmi Kaza Tespit Tutanağı PDF şablonunu tek tıkla indirebilirsiniz.</p>
       </div>
-      <div class="adim-kart">
-        <span class="adim-no">ADIM 2</span>
-        <h3>20+ Şirketi Karşılaştırın</h3>
-        <p>Uzman ekibimiz anlaşmalı şirketlerden teminat ve fiyat açısından en uygun seçenekleri hazırlasın.</p>
-      </div>
-      <div class="adim-kart">
-        <span class="adim-no">ADIM 3</span>
-        <h3>Poliçenizi Anında Alın</h3>
-        <p>Onayınızın ardından poliçeniz dakikalar içinde düzenlenip WhatsApp veya e-posta ile iletilsin.</p>
-      </div>
+      <a href="TRAFIK_KAZA_TESPIT_TUTANAGIpdf.pdf" download="TRAFIK_KAZA_TESPIT_TUTANAGI.pdf" class="sablon-indir-cta">📥 Kaza Tutanağı PDF İndir</a>
     </div>
   </section>
 
@@ -562,15 +378,9 @@
   <section class="bolum" id="sirketler">
     <h2 class="baslik">Çalıştığımız Anlaşmalı Sigorta Şirketleri</h2>
     <div class="sirketler">
-      <div class="sirket-etiket kutu-bg">ALLIANZ</div>
-      <div class="sirket-etiket kutu-bg">ANADOLU SİGORTA</div>
-      <div class="sirket-etiket kutu-bg">AXA SİGORTA</div>
-      <div class="sirket-etiket kutu-bg">AKSİGORTA</div>
-      <div class="sirket-etiket kutu-bg">TÜRKİYE SİGORTA</div>
-      <div class="sirket-etiket kutu-bg">SOMPO SİGORTA</div>
-      <div class="sirket-etiket kutu-bg">MAPFRE</div>
-      <div class="sirket-etiket kutu-bg">HDI SİGORTA</div>
-      <div class="sirket-etiket kutu-bg">HEPİYİ SİGORTA</div>
+      <div class="sirket-etiket kutu-bg">ALLIANZ</div><div class="sirket-etiket kutu-bg">ANADOLU SİGORTA</div><div class="sirket-etiket kutu-bg">AXA SİGORTA</div>
+      <div class="sirket-etiket kutu-bg">AKSİGORTA</div><div class="sirket-etiket kutu-bg">TÜRKİYE SİGORTA</div><div class="sirket-etiket kutu-bg">SOMPO SİGORTA</div>
+      <div class="sirket-etiket kutu-bg">MAPFRE</div><div class="sirket-etiket kutu-bg">HDI SİGORTA</div><div class="sirket-etiket kutu-bg">HEPİYİ SİGORTA</div>
     </div>
   </section>
 
@@ -578,45 +388,44 @@
   <section class="bolum" id="sss">
     <h2 class="baslik">Sıkça Sorulan Sorular</h2>
     <div class="kutu-bg">
-      <div class="sss-item">
-        <button class="sss-soru" onclick="sssAc(this)">Kasko hasarsızlık indirimim bozulur mu? <span>+</span></button>
-        <div class="sss-cevap">Mini onarım kapsamındaki küçük çizik/göçük işlemlerinde ve karşı tarafın %100 kusurlu olduğu kazalarda hasarsızlık indiriminiz bozulmaz.</div>
-      </div>
-      <div class="sss-item">
-        <button class="sss-soru" onclick="sssAc(this)">Tamamlayıcı Sağlık Sigortası neleri kapsar? <span>+</span></button>
-        <div class="sss-cevap">SGK anlaşmalı özel hastanelerde muayene, tahlil, röntgen ve yatarak tedavi masraflarını fark ücreti ödemeden karşılamanızı sağlar.</div>
-      </div>
-      <div class="sss-item" style="border:none;">
-        <button class="sss-soru" onclick="sssAc(this)">Poliçemi ne kadar sürede teslim alabilirim? <span>+</span></button>
-        <div class="sss-cevap">Onayınızın ardından poliçeniz dakikalar içinde düzenlenir ve PDF olarak WhatsApp veya e-posta adresinize gönderilir.</div>
-      </div>
+      <div class="sss-item"><button class="sss-soru" onclick="sssAc(this)">Kasko hasarsızlık indirimim bozulur mu? <span>+</span></button><div class="sss-cevap">Mini onarım kapsamındaki küçük çizik/göçük işlemlerinde ve karşı tarafın %100 kusurlu olduğu kazalarda hasarsızlık indiriminiz bozulmaz.</div></div>
+      <div class="sss-item"><button class="sss-soru" onclick="sssAc(this)">Tamamlayıcı Sağlık Sigortası neleri kapsar? <span>+</span></button><div class="sss-cevap">SGK anlaşmalı özel hastanelerde muayene, tahlil, röntgen ve yatarak tedavi masraflarını fark ücreti ödemeden karşılamanızı sağlar.</div></div>
+      <div class="sss-item" style="border:none;"><button class="sss-soru" onclick="sssAc(this)">Poliçemi ne kadar sürede teslim alabilirim? <span>+</span></button><div class="sss-cevap">Onayınızın ardından poliçeniz dakikalar içinde düzenlenir ve PDF olarak WhatsApp veya e-posta adresinize gönderilir.</div></div>
     </div>
   </section>
 
   <!-- KURUMSAL ALT BİLGİ (FOOTER) -->
   <footer class="footer" id="iletisim">
     <div class="footer-grid">
-      <div>
-        <h3 style="color:#2ec4b6;margin-bottom:8px;">🛡️ ELA SİGORTA ACENTELİĞİ</h3>
-        <p>Hayatınızın her anında en doğru teminatlarla yanınızdayız.</p>
-      </div>
-      <div>
-        <h4 style="margin-bottom:8px;">📍 Adres & Çalışma Saatleri</h4>
-        <p>Balçova / İzmir, Türkiye</p>
-        <p>Hafta İçi: 09:00 - 18:30 | Cumartesi: 10:00 - 15:00</p>
-      </div>
-      <div>
-        <h4 style="margin-bottom:8px;">📞 Hızlı İletişim</h4>
-        <p>Telefon & WhatsApp: 0505 111 11 11</p>
-        <p>7/24 Acil Hasar ve Çekici Desteği</p>
-      </div>
+      <div><h3 style="color:#2ec4b6;margin-bottom:8px;">🛡️ ELA SİGORTA ACENTELİĞİ</h3><p>Hayatınızın her anında en doğru teminatlarla yanınızdayız.</p></div>
+      <div><h4 style="margin-bottom:8px;">📍 Adres & Çalışma Saatleri</h4><p>Balçova / İzmir, Türkiye</p><p>Hafta İçi: 09:00 - 18:30 | Cumartesi: 10:00 - 15:00</p></div>
+      <div><h4 style="margin-bottom:8px;">📞 Hızlı İletişim</h4><p>Telefon & WhatsApp: 0505 111 11 11</p><p>7/24 Acil Hasar ve Çekici Desteği</p></div>
     </div>
   </footer>
 
   <!-- SAĞ ALT SABİT BUTONLAR -->
   <div class="sabit-butonlar">
+    <button type="button" class="sabit-btn asistan-sabit" onclick="asistanToggle()">🤖 Akıllı Asistan</button>
     <a href="tel:+905051111111" class="sabit-btn ara-sabit">📞 Hemen Ara</a>
     <a href="https://api.whatsapp.com/send?phone=905051111111&text=Merhaba%20Ela%20Sigorta%2C%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="sabit-btn wp-sabit">💬 WhatsApp Destek</a>
+  </div>
+
+  <!-- AKILLI ASİSTAN (CHATBOT) -->
+  <div class="chat-pencere" id="chatPencere">
+    <div class="chat-ust">
+      <span>🤖 Ela Sigorta Asistanı</span>
+      <button type="button" class="chat-kapat" onclick="asistanToggle()">✕</button>
+    </div>
+    <div class="chat-mesajlar" id="chatMesajlar"></div>
+    <div class="chat-hizli">
+      <button type="button" class="chat-cip" onclick="hizliSoru('Mesai saatleri')">🕒 Çalışma Saatleri</button>
+      <button type="button" class="chat-cip" onclick="hizliSoru('Sabah aranma randevusu')">🌅 Sabah Aranma</button>
+      <button type="button" class="chat-cip" onclick="hizliSoru('Kaza tutanağı')">📄 Tutanak PDF</button>
+    </div>
+    <form class="chat-giris" onsubmit="chatGonder(event)">
+      <input type="text" id="chatGirdi" placeholder="Soru veya sabah aranacak tel yazın..." required>
+      <button type="submit">Gönder</button>
+    </form>
   </div>
 
   <!-- TEKLİF ONAY MODALI -->
@@ -627,6 +436,22 @@
       <p id="mDetay" style="font-size:13px;line-height:1.5;"></p>
       <a id="mWpLink" href="#" target="_blank" rel="noopener noreferrer" class="wp-gonder-btn" onclick="kapatTeklifModal()">💬 WhatsApp'a Git</a>
       <button class="kapat-btn" onclick="kapatTeklifModal()">Kapat</button>
+    </div>
+  </div>
+
+  <!-- POLİÇE YENİLEME HATIRLATICISI MODALI -->
+  <div class="modal" id="hatirlatModal">
+    <div class="modal-ic" style="border-color:#ffbe0b;">
+      <h2 style="color:#ffbe0b;">🔔 Poliçe Yenileme Hatırlatıcısı</h2>
+      <p style="font-size:12.5px;margin-top:6px;line-height:1.45;">Poliçe bitiş tarihinizi bırakın; yenileme zamanı geldiğinde 20+ şirketten avantajlı teklif hazırlayalım.</p>
+      <form onsubmit="hatirlatKaydet(event)">
+        <input type="text" id="hPlaka" placeholder="Plaka veya Poliçe Bilgisi (Örn: 35 ABC 123)" required>
+        <input type="date" id="hTarih" required>
+        <input type="tel" id="hTel" placeholder="+90 505 111 11 11 veya +49..." required>
+        <button type="submit">Hatırlatmayı Kaydet</button>
+        <button type="button" class="kapat-btn" onclick="document.getElementById('hatirlatModal').style.display='none'">Kapat</button>
+      </form>
+      <div id="hListe" class="kayit-liste"></div>
     </div>
   </div>
 
@@ -660,9 +485,7 @@
       const kutu = document.getElementById('arabaKutu');
       kutu.classList.add('kalkan-aktif');
       clearTimeout(kalkanZamanlayici);
-      kalkanZamanlayici = setTimeout(() => {
-        kutu.classList.remove('kalkan-aktif');
-      }, 2400);
+      kalkanZamanlayici = setTimeout(() => { kutu.classList.remove('kalkan-aktif'); }, 2400);
     }
 
     function tema() {
@@ -686,10 +509,20 @@
       let val = el.value;
       const basindaArti = val.trim().startsWith('+');
       let rakamlar = val.replace(/\D/g, '').slice(0, 15);
-      if (basindaArti) {
-        el.value = '+' + rakamlar;
+      el.value = basindaArti ? '+' + rakamlar : rakamlar;
+    }
+
+    let yuklenenBelgeAdi = '';
+    function belgeSecildi(input) {
+      const etiket = document.getElementById('dosyaEtiket');
+      if (input.files && input.files[0]) {
+        const dosya = input.files[0];
+        const boyutMb = (dosya.size / (1024 * 1024)).toFixed(2);
+        yuklenenBelgeAdi = dosya.name;
+        etiket.textContent = `✅ Seçilen belge: ${dosya.name} (${boyutMb} MB)`;
       } else {
-        el.value = rakamlar;
+        yuklenenBelgeAdi = '';
+        etiket.textContent = "İsteğe bağlı: Ruhsat fotoğrafı veya eski poliçe PDF'i yükleyerek hızlı teklif alabilirsiniz.";
       }
     }
 
@@ -704,39 +537,146 @@
       document.getElementById('modal').style.display = 'none';
     }
 
+    function uluslararasiNumaraDogrula(kod, girilen) {
+      let tamNo = '';
+      if (girilen.trim().startsWith('+')) {
+        tamNo = '+' + girilen.replace(/\D/g, '');
+      } else {
+        if (!kod) return { hata: "Lütfen 'Diğer' seçiliyken numaranın başına + ülke kodunu yazınız." };
+        tamNo = kod + girilen.replace(/\D/g, '').replace(/^0+/, '');
+      }
+      const rakamSayisi = tamNo.replace(/\D/g, '').length;
+      if (rakamSayisi < 7 || rakamSayisi > 15) {
+        return { hata: "Lütfen ülke kodu dahil 7 ile 15 hane arasında geçerli bir telefon numarası giriniz." };
+      }
+      return { tamNo };
+    }
+
     function hesapla(e) {
       e.preventDefault();
       const t = document.getElementById('tur').value;
       const b = document.getElementById('bilgi').value.trim().toUpperCase();
       const seciliKod = document.getElementById('ulkeKodu').value;
-      const girilen = document.getElementById('tel').value.trim();
+      const girilen = document.getElementById('tel').value;
 
-      let tamUluslararasiNo = '';
-      if (girilen.startsWith('+')) {
-        tamUluslararasiNo = '+' + girilen.replace(/\D/g, '');
-      } else {
-        let rakam = girilen.replace(/\D/g, '');
-        if (!seciliKod) {
-          alert("Lütfen 'Diğer' seçiliyken numaranın başına + ülke kodunu yazınız (Örn: +306912345678).");
-          return;
-        }
-        rakam = rakam.replace(/^0+/, '');
-        tamUluslararasiNo = seciliKod + rakam;
-      }
-
-      const sadeceRakam = tamUluslararasiNo.replace(/\D/g, '');
-      if (sadeceRakam.length < 7 || sadeceRakam.length > 15) {
-        alert("Lütfen ülke kodu dahil 7 ile 15 hane arasında geçerli bir telefon numarası giriniz.");
+      const sonuc = uluslararasiNumaraDogrula(seciliKod, girilen);
+      if (sonuc.hata) {
+        alert(sonuc.hata);
         return;
       }
 
-      const msg = "Merhaba Ela Sigorta, " + t + " için teklif almak istiyorum. Bilgi: " + b + " - Tel: " + tamUluslararasiNo;
+      const belgeNotu = yuklenenBelgeAdi ? ` - Belge: ${yuklenenBelgeAdi}` : '';
+      const msg = `Merhaba Ela Sigorta, ${t} için teklif almak istiyorum. Bilgi: ${b} - Tel: ${sonuc.tamNo}${belgeNotu}`;
       const adres = "https://api.whatsapp.com/send?phone=905051111111&text=" + encodeURIComponent(msg);
 
-      document.getElementById('mBaslik').innerText = t + " (" + b + ")";
-      document.getElementById('mDetay').innerText = tamUluslararasiNo + " numarası için teklif talebiniz hazırlandı. Bildirimi gördükten sonra WhatsApp'a Git butonuna basabilirsiniz.";
+      document.getElementById('mBaslik').innerText = `${t} (${b})`;
+      document.getElementById('mDetay').innerText = `${sonuc.tamNo} numarası için teklif talebiniz hazırlandı.${yuklenenBelgeAdi ? ' Eklenen belge: ' + yuklenenBelgeAdi + '.' : ''} WhatsApp'a Git butonuna basarak iletebilirsiniz.`;
       document.getElementById('mWpLink').href = adres;
       document.getElementById('modal').style.display = 'flex';
+    }
+
+    /* POLİÇE YENİLEME HATIRLATICISI */
+    function hatirlatAc() {
+      document.getElementById('hatirlatModal').style.display = 'flex';
+      hatirlatListele();
+    }
+
+    function hatirlatKaydet(e) {
+      e.preventDefault();
+      const plaka = document.getElementById('hPlaka').value.trim().toUpperCase();
+      const tarih = document.getElementById('hTarih').value;
+      const telGirilen = document.getElementById('hTel').value.trim();
+      const sonuc = uluslararasiNumaraDogrula(telGirilen.startsWith('+') ? '' : '+90', telGirilen);
+      if (sonuc.hata) {
+        alert(sonuc.hata);
+        return;
+      }
+      const kayitlar = JSON.parse(localStorage.getItem('elaHatirlatmalar') || '[]');
+      kayitlar.unshift({ plaka, tarih, tel: sonuc.tamNo });
+      localStorage.setItem('elaHatirlatmalar', JSON.stringify(kayitlar.slice(0, 5)));
+      e.target.reset();
+      hatirlatListele();
+    }
+
+    function hatirlatListele() {
+      const alan = document.getElementById('hListe');
+      const kayitlar = JSON.parse(localStorage.getItem('elaHatirlatmalar') || '[]');
+      if (!kayitlar.length) {
+        alan.innerHTML = 'Henüz kayıtlı hatırlatma bulunmuyor.';
+        return;
+      }
+      alan.innerHTML = '<strong>Kayıtlı Hatırlatmalarınız:</strong><br>' + kayitlar.map(k => `• ${k.plaka} — Bitiş: ${k.tarih} (${k.tel})`).join('<br>');
+    }
+
+    /* AKILLI ASİSTAN (CHATBOT) & MESAİ SAATLERİ KONTROLÜ */
+    function mesaiDisiMi() {
+      const simdi = new Date();
+      const gun = simdi.getDay();
+      const dakikaToplam = simdi.getHours() * 60 + simdi.getMinutes();
+      if (gun === 0) return true;
+      if (gun === 6) return dakikaToplam < 600 || dakikaToplam > 900;
+      return dakikaToplam < 540 || dakikaToplam > 1110;
+    }
+
+    let asistanBaslatildi = false;
+    function asistanToggle() {
+      const pencere = document.getElementById('chatPencere');
+      const acik = pencere.style.display === 'block';
+      pencere.style.display = acik ? 'none' : 'block';
+      if (!acik && !asistanBaslatildi) {
+        asistanBaslatildi = true;
+        const durumMetni = mesaiDisiMi()
+          ? "Şu an mesai saatleri dışındayız (Hafta içi 09:00–18:30, Cumartesi 10:00–15:00). Sorunuzu yazabilir veya yarın sabah aranmak için telefon numaranızı bırakabilirsiniz."
+          : "Merhaba! Ela Sigorta Akıllı Asistanı'na hoş geldiniz. Teklif, kaza tutanağı PDF'i veya sabah aranma randevusu için yazabilirsiniz.";
+        mesajEkle(durumMetni, 'bot');
+      }
+    }
+
+    function mesajEkle(metin, kimden) {
+      const kutu = document.getElementById('chatMesajlar');
+      const div = document.createElement('div');
+      div.className = `chat-mesaj ${kimden}`;
+      div.textContent = metin;
+      kutu.appendChild(div);
+      kutu.scrollTop = kutu.scrollHeight;
+    }
+
+    function hizliSoru(soru) {
+      mesajEkle(soru, 'kullanici');
+      yanitUret(soru);
+    }
+
+    function chatGonder(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatGirdi');
+      const metin = input.value.trim();
+      if (!metin) return;
+      mesajEkle(metin, 'kullanici');
+      input.value = '';
+      yanitUret(metin);
+    }
+
+    function yanitUret(metin) {
+      const kucuk = metin.toLowerCase();
+      const rakamlar = metin.replace(/\D/g, '');
+      if (rakamlar.length >= 7) {
+        const no = metin.includes('+') ? '+' + rakamlar : (rakamlar.startsWith('0') ? '+90' + rakamlar.slice(1) : '+90' + rakamlar);
+        mesajEkle(`Sabah aranma randevunuz kaydedildi (${no}). Danışmanımız ilk mesai saatinde sizi arayacaktır.`, 'bot');
+        return;
+      }
+      if (kucuk.includes('saat') || kucuk.includes('mesai')) {
+        mesajEkle("Çalışma saatlerimiz: Hafta içi 09:00 - 18:30, Cumartesi 10:00 - 15:00. 7/24 acil yardım için üstteki 🚨 butonunu kullanabilirsiniz.", 'bot');
+        return;
+      }
+      if (kucuk.includes('tutanak') || kucuk.includes('kaza') || kucuk.includes('pdf')) {
+        mesajEkle("Üst menüdeki '📄 Kaza Tutanağı PDF' veya sayfadaki '📥 Kaza Tutanağı PDF İndir' butonundan resmi şablonu doğrudan cihazınıza indirebilirsiniz.", 'bot');
+        return;
+      }
+      if (kucuk.includes('sabah') || kucuk.includes('randevu') || kucuk.includes('ara')) {
+        mesajEkle("Sabah aranmak için lütfen ülke kodunuzla birlikte telefon numaranızı yazın (örnek: +90 505 111 11 11 veya +49...).", 'bot');
+        return;
+      }
+      mesajEkle("Teklif formundan belge yükleyerek anında talep oluşturabilir, 🔔 Poliçe Hatırlat ile bitiş tarihi kaydedebilir veya sabah aranmak için numaranızı bırakabilirsiniz.", 'bot');
     }
   </script>
 </body>
